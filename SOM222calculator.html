@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOM 222 grade calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e9eff1;
+  --panel: #ffffff;
+  --ink: #14262e;
+  --muted: #5b6e76;
+  --line: #cfdadf;
+  --accent: #0f6e6a;
+  --accent-ink: #ffffff;
+  --pass: #1d7a4b;
+  --fail: #b3362f;
+  --warn: #9a6410;
+  --track: #dde6ea;
+  --field: #f4f8f9;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a1f;
+    --panel: #162830;
+    --ink: #e3eef1;
+    --muted: #92a8b0;
+    --line: #2b434d;
+    --accent: #4fc2bb;
+    --accent-ink: #072321;
+    --pass: #5cc98e;
+    --fail: #ff8a80;
+    --warn: #e8b45a;
+    --track: #25404a;
+    --field: #0f1f25;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a1f; --panel: #162830; --ink: #e3eef1; --muted: #92a8b0; --line: #2b434d;
+  --accent: #4fc2bb; --accent-ink: #072321; --pass: #5cc98e; --fail: #ff8a80; --warn: #e8b45a;
+  --track: #25404a; --field: #0f1f25; color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
+h1 {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.1;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.lede { color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
+.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 3px; margin-bottom: 22px; }
+.tabs button {
+  font: inherit; font-weight: 500; color: var(--muted); background: transparent; border: 0;
+  padding: 8px 18px; border-radius: 7px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.panel + .panel { margin-top: 16px; }
+.panel h2 {
+  font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 21px; margin: 0 0 2px;
+}
+.panel .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.row label { font-weight: 500; }
+.row .w { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.row input {
+  width: 100%; font: inherit; text-align: right; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hint { grid-column: 1 / -1; font-size: 13px; color: var(--muted); margin-top: -4px; }
+
+.results { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+@media (max-width: 820px) { .results { position: static; } }
+.verdict { font-family: "Newsreader", Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.15; margin: 0 0 4px; }
+.verdict.pass { color: var(--pass); } .verdict.fail { color: var(--fail); } .verdict.open { color: var(--ink); }
+.verdict-note { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.crit { padding: 14px 0; border-top: 1px solid var(--line); }
+.crit-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.crit-name { font-weight: 600; }
+.crit-score { font-family: "Newsreader", Georgia, serif; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 10px; border-radius: 6px; background: var(--track); margin: 8px 0 6px; }
+.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--accent); }
+.bar .fill.pass { background: var(--pass); } .bar .fill.fail { background: var(--fail); }
+.bar .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); left: 70%; }
+.bar-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); position: relative; }
+.bar-scale span.m { position: absolute; left: 70%; transform: translateX(-50%); }
+.status { font-size: 14px; margin: 8px 0 0; }
+.status b.pass { color: var(--pass); } .status b.fail { color: var(--fail); } .status b.open { color: var(--warn); }
+.fine { color: var(--muted); font-size: 13px; margin-top: 14px; }
+details { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+details li { margin-bottom: 6px; }
+.reset { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SOM 222 grade calculator</h1>
+  <p class="lede">Enter the scores you have so far and leave the rest blank. You’ll see where you stand against each passing requirement and what you need on the remaining work.</p>
+
+  <div class="tabs" role="tablist" aria-label="Course">
+    <button role="tab" id="tab-som-222a" aria-selected="true" data-course="som-222a">SOM 222A</button>
+    <button role="tab" id="tab-som-222b" aria-selected="false" data-course="som-222b">SOM 222B</button>
+  </div>
+
+  <div class="grid">
+    <div id="inputs"></div>
+    <div class="results panel" id="results" aria-live="polite"></div>
+  </div>
+
+  <details>
+    <summary>Rules this calculator applies</summary>
+    <ul>
+      <li>You need an overall weighted score of at least 70%, and at least 70% in each of the two blocks. Missing either one is a Fail. There is no rounding up.</li>
+      <li>Overall weights: quizzes 10% (5% per block), attendance 5%, Exams 1–4 at 17.5% each, final NBME exam 15%.</li>
+      <li>Block score: block quiz average × 0.1, plus the block’s two exams × 0.45 each.</li>
+      <li>Attendance: full credit at 60% of session hours. Below that, the calculator gives proportional credit, which is my assumption; the syllabus doesn’t say how partial attendance is scored.</li>
+      <li>If you fall short, the course director may offer a remedial exam (comprehensive for an overall fail, block-specific for a block fail). It needs 70% or higher and is offered once.</li>
+    </ul>
+  </details>
+  <p class="fine">Based on the SOM 222A and 222B grading policies. Check your official grade on AXESS; this is an estimate.</p>
+</div>
+
+<script>
+(function () {
+  var COURSES = {
+    'som-222a': {
+      name: 'SOM 222A', total: 70, need: 42,
+      finalLabel: 'Final NBME exam',
+      blocks: [
+        { name: 'Renal', quiz: 'Renal quiz average', exams: ['Strand A Exam 1', 'Strand A Exam 2'] },
+        { name: 'GI/Liver', quiz: 'GI/Liver quiz average', exams: ['Strand A Exam 3', 'Strand A Exam 4'] }
+      ]
+    },
+    'som-222b': {
+      name: 'SOM 222B', total: 64, need: 38,
+      finalLabel: 'Final NBME exam',
+      blocks: [
+        { name: 'Endocrine', quiz: 'Endocrine quiz average', exams: ['Strand B Exam 1', 'Strand B Exam 2'] },
+        { name: 'Reproductive Health', quiz: 'Reproductive Health quiz average', exams: ['Strand B Exam 3', 'Strand B Exam 4'] }
+      ]
+    }
+  };
+  var vals = { 'som-222a': {}, 'som-222b': {} };
+  var current = 'som-222a';
+
+  try {
+    var saved = localStorage.getItem('som222-vals');
+    if (saved) { var p = JSON.parse(saved); if (p && p['som-222a'] && p['som-222b']) vals = p; }
+  } catch (e) {}
+  function persist() { try { localStorage.setItem('som222-vals', JSON.stringify(vals)); } catch (e) {} }
+
+  function num(v, max) {
+    if (v === undefined || v === '' || v === null) return null;
+    var n = parseFloat(v);
+    if (isNaN(n)) return null;
+    return Math.max(0, Math.min(max, n));
+  }
+  function fmt(v) { return (Math.floor(v * 100 + 1e-9) / 100).toFixed(2); }
+
+  function evaluate(items) {
+    var known = 0, kw = 0, tw = 0, missing = [];
+    items.forEach(function (it) {
+      tw += it.w;
+      if (it.v === null) { missing.push(it.label); }
+      else { known += it.w * it.v; kw += it.w; }
+    });
+    var uw = tw - kw;
+    var r = { known: known, uw: uw, avg: kw > 0 ? known / kw : null, missing: missing, needed: null };
+    var EPS = 1e-9;
+    if (uw < EPS) r.state = known + EPS >= 70 ? 'pass' : 'fail';
+    else if (known + EPS >= 70) r.state = 'secured';
+    else if (known + uw * 100 < 70 - EPS) r.state = 'lost';
+    else { r.state = 'open'; r.needed = (70 - known) / uw; }
+    return r;
+  }
+
+  function build() {
+    var c = COURSES[current], v = vals[current];
+    var h = '';
+    c.blocks.forEach(function (b, i) {
+      h += '<section class="panel"><h2>' + b.name + '</h2>' +
+        '<p class="sub">Block score = quiz 10% + two exams at 45% each</p>';
+      h += field('q' + i, b.quiz, '5% of course grade', v);
+      h += field('e' + (i * 2), b.exams[0], '17.5% of course grade', v);
+      h += field('e' + (i * 2 + 1), b.exams[1], '17.5% of course grade', v);
+      h += '</section>';
+    });
+    h += '<section class="panel"><h2>Course-wide</h2><p class="sub">Scores that count toward the overall grade only</p>';
+    h += field('fin', c.finalLabel, '15% of course grade', v);
+    h += '<div class="row"><label for="f-att">Session hours attended<span class="w">5% of course grade · full credit at ' + c.need + ' of ' + c.total + ' hours (60%)</span></label>' +
+      '<input id="f-att" data-key="att" type="number" inputmode="decimal" min="0" max="' + c.total + '" step="0.5" value="' + esc(v.att) + '" placeholder="hours"></div>';
+    h += '<div class="hint" id="att-hint"></div>';
+    h += '</section>';
+    h += '<button class="reset" id="reset" type="button">Clear ' + c.name + ' scores</button>';
+    document.getElementById('inputs').innerHTML = h;
+
+    document.querySelectorAll('#inputs input').forEach(function (el) {
+      el.addEventListener('input', function () {
+        vals[current][el.dataset.key] = el.value;
+        persist(); render();
+      });
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      vals[current] = {}; persist(); build(); render();
+    });
+  }
+  function esc(s) { return (s === undefined ? '' : String(s)).replace(/"/g, '&quot;'); }
+  function field(key, label, weight, v) {
+    return '<div class="row"><label for="f-' + key + '">' + label + '<span class="w">' + weight + '</span></label>' +
+      '<input id="f-' + key + '" data-key="' + key + '" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="' + esc(v[key]) + '" placeholder="%"></div>';
+  }
+
+  function critHtml(name, r, blurb) {
+    var shown = r.state === 'pass' || r.state === 'fail' ? r.known : (r.avg === null ? null : r.avg);
+    var score = shown === null ? '—' : fmt(shown) + '%';
+    var barVal = r.avg === null ? 0 : Math.min(100, r.avg);
+    var fillCls = r.state === 'pass' || r.state === 'secured' ? 'pass' : (r.state === 'fail' || r.state === 'lost' ? 'fail' : '');
+    var msg;
+    if (r.state === 'pass') msg = '<b class="pass">Meets 70%.</b> All inputs are in.';
+    else if (r.state === 'fail') msg = '<b class="fail">Below 70%.</b> All inputs are in, and there is no rounding up.';
+    else if (r.state === 'secured') msg = '<b class="pass">Secured.</b> Even zeros on the rest would keep this at 70% or higher.';
+    else if (r.state === 'lost') msg = '<b class="fail">Out of reach.</b> Even 100% on the remaining work wouldn’t get this to 70%.';
+    else if (r.avg === null) msg = '<b class="open">Not started.</b> You need an average of ' + fmt(r.needed) + '% across everything.';
+    else msg = '<b class="open">Still open.</b> You need an average of <b>' + fmt(r.needed) + '%</b> on: ' + r.missing.join(', ') + '.';
+    var lab = r.state === 'pass' || r.state === 'fail' ? 'Final weighted score' : 'Average of entered work';
+    return '<div class="crit"><div class="crit-head"><span class="crit-name">' + name + '<span class="w" style="display:block;font-weight:400;font-size:13px;color:var(--muted)">' + lab + '</span></span>' +
+      '<span class="crit-score">' + score + '</span></div>' +
+      '<div class="bar"><div class="fill ' + fillCls + '" style="width:' + barVal + '%"></div><div class="mark"></div></div>' +
+      '<div class="bar-scale"><span>0</span><span class="m">70</span><span>100</span></div>' +
+      '<p class="status">' + msg + '</p></div>';
+  }
+
+  function render() {
+    var c = COURSES[current], v = vals[current];
+    var att = num(v.att, c.total);
+    var attScore = att === null ? null : Math.min(100, att / c.need * 100);
+    var hint = document.getElementById('att-hint');
+    if (hint) hint.textContent = att === null ? '' : 'Attendance score: ' + fmt(attScore) + '%' + (att >= c.need ? ' (full credit reached)' : ' · ' + (c.need - att) + ' more hours for full credit');
+
+    var overall = [], blockRes = [];
+    c.blocks.forEach(function (b, i) {
+      var q = num(v['q' + i], 100), e1 = num(v['e' + (i * 2)], 100), e2 = num(v['e' + (i * 2 + 1)], 100);
+      overall.push({ w: 0.05, v: q, label: b.quiz.toLowerCase() });
+      blockRes.push(evaluate([
+        { w: 0.10, v: q, label: b.quiz.toLowerCase() },
+        { w: 0.45, v: e1, label: b.exams[0] },
+        { w: 0.45, v: e2, label: b.exams[1] }
+      ]));
+    });
+    overall.push({ w: 0.05, v: attScore, label: 'attendance' });
+    c.blocks.forEach(function (b, i) {
+      overall.push({ w: 0.175, v: num(v['e' + (i * 2)], 100), label: b.exams[0] });
+      overall.push({ w: 0.175, v: num(v['e' + (i * 2 + 1)], 100), label: b.exams[1] });
+    });
+    overall.push({ w: 0.15, v: num(v.fin, 100), label: c.finalLabel });
+    // Overall: exams ordered 1-4 then final
+    var order = overall.slice(0, 3);
+    var exams = overall.slice(3, 7);
+    order = order.concat(exams, [overall[7]]);
+    var ov = evaluate(order);
+
+    var all = [ov].concat(blockRes);
+    var anyBad = all.some(function (r) { return r.state === 'fail' || r.state === 'lost'; });
+    var allDone = all.every(function (r) { return r.state === 'pass'; });
+    var allSafe = all.every(function (r) { return r.state === 'pass' || r.state === 'secured'; });
+    var vcls, vtxt, vnote;
+    if (all.some(function (r) { return r.state === 'fail'; })) {
+      vcls = 'fail'; vtxt = 'Fail'; vnote = 'A requirement is below 70% with all its scores entered. Ask the course director about a remedial exam.';
+    } else if (anyBad) {
+      vcls = 'fail'; vtxt = 'Passing is out of reach'; vnote = 'At least one requirement can no longer reach 70%, even with perfect scores on what’s left.';
+    } else if (allDone) {
+      vcls = 'pass'; vtxt = 'Pass'; vnote = 'The overall score and both block scores are at least 70%.';
+    } else if (allSafe) {
+      vcls = 'pass'; vtxt = 'Pass secured'; vnote = 'Every requirement is already locked in at 70% or higher.';
+    } else {
+      vcls = 'open'; vtxt = 'Still in play'; vnote = 'The numbers below show what each requirement needs from your remaining work.';
+    }
+    function allComplete(list) { return list.every(function (r) { return r.uw < 1e-9; }); }
+
+    var h = '<p class="verdict ' + vcls + '">' + vtxt + '</p><p class="verdict-note">' + vnote + '</p>';
+    h += critHtml('Overall course', ov);
+    c.blocks.forEach(function (b, i) { h += critHtml(b.name + ' block', blockRes[i]); });
+    h += '<p class="fine">Overall points banked so far: ' + fmt(ov.known) + ' of 100. The bar’s tick marks the 70% line.</p>';
+    document.getElementById('results').innerHTML = h;
+  }
+
+  function setCourse(id) {
+    if (!COURSES[id]) id = 'som-222a';
+    current = id;
+    document.querySelectorAll('.tabs button').forEach(function (b) {
+      b.setAttribute('aria-selected', b.dataset.course === id ? 'true' : 'false');
+    });
+    build(); render();
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { location.hash = b.dataset.course; });
+  });
+  window.addEventListener('hashchange', function () { setCourse(location.hash.replace('#', '')); });
+  setCourse(location.hash.replace('#', ''));
+})();
+</script>
+</body>
+</html>
