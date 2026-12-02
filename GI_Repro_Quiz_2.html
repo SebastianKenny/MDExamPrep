@@ -354,7 +354,7 @@
     </div>
 
     <hr class="section-divider">
-    <div class="section-label">🥴🍻 Gastrointestinal (Hepatobiliary & Pancreatic) — 139 questions</div>
+    <div class="section-label">🫀 Gastrointestinal (Hepatobiliary & Pancreatic) — 139 questions</div>
     <div class="set-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom:20px;">
       <div class="set-card cardio-card" onclick="startQuiz('all_renal')">
         <h3>All GI</h3>
@@ -446,8 +446,8 @@
         <div class="q-count">33 QUESTIONS</div>
       </div>
       <div class="set-card cardio-card" onclick="startQuiz('abdominal_pain_preg')">
-        <h3>A Woman with Abdominal Pain</h3>
-        <p>NBME-style multi-step vignette questions on a woman with abdominal pain</p>
+        <h3>A Woman with Abdominal Pain (Pregnancy)</h3>
+        <p>NBME-style multi-step vignette questions on a woman with abdominal pain (pregnancy)</p>
         <div class="q-count">12 QUESTIONS</div>
       </div>
       <div class="set-card cardio-card" onclick="startQuiz('prostate_testis_ca')">
@@ -613,6 +613,28 @@ function shuffle(arr) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+// Shuffle while keeping multi-part same-patient question sets (tagged with a shared
+// "group" id) adjacent and in their original order, so a follow-up question never
+// gets separated from the stem it depends on.
+function groupAwareShuffle(arr) {
+  const clusters = [];
+  const clusterIndexByGroup = new Map();
+  for (const q of arr) {
+    if (q.group) {
+      if (clusterIndexByGroup.has(q.group)) {
+        clusters[clusterIndexByGroup.get(q.group)].push(q);
+      } else {
+        clusterIndexByGroup.set(q.group, clusters.length);
+        clusters.push([q]);
+      }
+    } else {
+      clusters.push([q]);
+    }
+  }
+  shuffle(clusters);
+  return clusters.flat();
 }
 
 // Randomize answer choices while tracking correct answer index
@@ -793,7 +815,7 @@ function startQuiz(key) {
     : [...(BANKS[key] || [])];
   activeBankKey = key;
   activeQuizMode = quizMode;
-  activeBank = shuffle(raw).map(q => randomizeOpts(q));
+  activeBank = groupAwareShuffle(raw).map(q => randomizeOpts(q));
   current = 0;
   answers = new Array(activeBank.length).fill(null);
   strikeouts = activeBank.map(() => new Set());
@@ -827,6 +849,23 @@ function renderQuestion() {
   // Render question text with highlights
   const qTextEl = document.getElementById('q-text');
   qTextEl.innerHTML = applyHighlights(q.q, highlights[current]);
+
+  // If this question continues the same patient/case as the one before it,
+  // show a small banner so the follow-up doesn't feel like it's missing context.
+  let continuedBanner = document.getElementById('q-continued-banner');
+  if (!continuedBanner) {
+    continuedBanner = document.createElement('div');
+    continuedBanner.id = 'q-continued-banner';
+    continuedBanner.style.cssText = 'font-size:0.85rem;font-weight:600;color:var(--accent,#4a7aff);margin-bottom:8px;opacity:0.85;';
+    qTextEl.parentNode.insertBefore(continuedBanner, qTextEl);
+  }
+  const prevQ = current > 0 ? activeBank[current - 1] : null;
+  if (q.group && prevQ && prevQ.group === q.group) {
+    continuedBanner.textContent = '↳ Continues the same patient/case as the previous question';
+    continuedBanner.style.display = 'block';
+  } else {
+    continuedBanner.style.display = 'none';
+  }
 
   // Show the original figure for image-dependent items (kept separate from
   // the highlightable text so highlight <mark> logic never touches it)
@@ -1160,7 +1199,7 @@ function retake() {
     shuffle(origOpts);
     return { ...q, opts: origOpts, ans: origOpts.indexOf(correctText) };
   });
-  shuffle(activeBank);
+  activeBank = groupAwareShuffle(activeBank);
   answers = new Array(activeBank.length).fill(null);
   document.getElementById('screen-results').style.display = 'none';
   document.getElementById('screen-quiz').style.display = 'block';
