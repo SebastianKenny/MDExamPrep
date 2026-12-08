@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Differential drill</title>
+<meta name="claude:search" content="A study drill for medical students that quizzes the causes behind ten presenting symptoms: palpitations, polyuria, acute kidney injury, dyspnea, edema, diarrhea, infertility, abdominal pain, jaundice, and an acute focal neurologic deficit. Five rounds per symptom move from multiple choice to a blank page, with practice cases and progress tracking. Also known as a differential diagnosis flashcard or clinical reasoning quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EFF4F7;--surface:#FFFFFF;--ink:#14212E;--muted:#586878;--line:#D2DBE3;
+  --accent:#0B6B7C;--accent-ink:#FFFFFF;--accent-soft:#DCEEF1;
+  --good:#1B7548;--good-bg:#E2F2E9;--bad:#A9372A;--bad-bg:#F8E4E0;--warn:#7A5200;--warn-bg:#FAEFD6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E161E;--surface:#16212B;--ink:#E5ECF2;--muted:#9AABBA;--line:#2A3946;
+    --accent:#52B6C7;--accent-ink:#0A1A20;--accent-soft:#17323A;
+    --good:#66CE98;--good-bg:#173226;--bad:#F29684;--bad-bg:#3A1F1B;--warn:#E5B85C;--warn-bg:#35290F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E161E;--surface:#16212B;--ink:#E5ECF2;--muted:#9AABBA;--line:#2A3946;
+  --accent:#52B6C7;--accent-ink:#0A1A20;--accent-soft:#17323A;
+  --good:#66CE98;--good-bg:#173226;--bad:#F29684;--bad-bg:#3A1F1B;--warn:#E5B85C;--warn-bg:#35290F;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:inherit;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10;}
+#app{max-width:980px;margin:0 auto;padding:20px 16px 56px;}
+h1,h2,h3,.qtext,.case,.lede{font-family:"Newsreader",Georgia,"Times New Roman",serif;}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.08;margin:12px 0 10px;font-weight:600;letter-spacing:-0.01em;}
+h2{font-size:1.25rem;margin:0 0 8px;font-weight:600;}
+h3{font-size:1.1rem;margin:18px 0 6px;}
+.lede{font-size:1.15rem;line-height:1.5;color:var(--ink);max-width:62ch;margin:0 0 18px;}
+.lede.small{font-size:1.02rem;color:var(--muted);}
+.small{font-size:.9rem;color:var(--muted);}
+.top{margin-bottom:6px;}
+.rounds{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:0 0 22px;}
+.rounds ol{margin:0;padding-left:20px;max-width:70ch;}
+.rounds li{margin:4px 0;color:var(--ink);}
+.sumline{margin:0 0 10px;color:var(--muted);}
+.sumline strong{color:var(--ink);}
+.matrix{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface);-webkit-overflow-scrolling:touch;}
+.matrix:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0;}
+thead th{font-weight:600;font-size:.82rem;color:var(--muted);background:var(--surface);position:sticky;top:0;}
+th.rh{line-height:1.2;}
+.rn{display:inline-block;min-width:1.4em;margin-right:4px;color:var(--accent);font-weight:700;}
+.corner,tbody th{text-align:left;position:sticky;left:0;background:var(--surface);z-index:2;min-width:170px;border-right:1px solid var(--line);}
+.corner{z-index:3;}
+.sym{font-weight:600;line-height:1.2;}
+.sub{font-size:.8rem;color:var(--muted);margin:2px 0 4px;}
+tr.mix th,tr.mix td{background:var(--accent-soft);}
+td.na{color:var(--muted);}
+.cell{width:100%;min-width:64px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;}
+.cell:hover{border-color:var(--accent);color:var(--ink);}
+.cell.tried{background:var(--warn-bg);color:var(--warn);border-color:transparent;font-weight:600;}
+.cell.pass{background:var(--good-bg);color:var(--good);border-color:transparent;font-weight:600;}
+button{font-family:inherit;}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+.link.back{font-size:.95rem;}
+.foot{margin-top:22px;color:var(--muted);font-size:.9rem;max-width:70ch;}
+.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:6px;padding:10px 16px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;}
+.btn.ghost{background:transparent;color:var(--accent);}
+.btn.small{padding:6px 12px;font-size:.9rem;min-height:36px;}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:var(--surface);}
+.btn:disabled{opacity:.5;cursor:default;}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;}
+.bar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+.where{font-weight:600;}
+.right{margin-left:auto;color:var(--muted);font-size:.9rem;}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 20px 16px;margin-bottom:16px;}
+.qtext{font-size:1.35rem;line-height:1.4;margin:0 0 16px;}
+.case{font-size:1.15rem;line-height:1.55;margin:0 0 14px;padding-left:14px;border-left:3px solid var(--accent);}
+.ph{margin-bottom:10px;}
+.opts{display:grid;gap:10px;}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:1rem;cursor:pointer;min-height:48px;}
+.opt:hover:not(:disabled){border-color:var(--accent);}
+.opt.right{background:var(--good-bg);border-color:var(--good);color:var(--ink);}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--ink);}
+.opt:disabled{cursor:default;}
+.fb{margin:16px 0 12px;padding:10px 12px;border-radius:6px;}
+.fb.ok{background:var(--good-bg);}
+.fb.no{background:var(--bad-bg);}
+.study{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+.chips{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+.chips li{background:var(--accent-soft);border-radius:4px;padding:3px 8px;font-size:.88rem;}
+.slots{display:grid;gap:8px;margin-top:6px;}
+.slot{display:grid;gap:3px;}
+.hint{font-size:.85rem;color:var(--muted);letter-spacing:.02em;}
+input[type=text],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit;font-size:1rem;}
+textarea{resize:vertical;min-height:90px;}
+input.right{background:var(--good-bg);border-color:var(--good);}
+input.wrong{background:var(--bad-bg);border-color:var(--bad);}
+input.blank{border-style:dashed;}
+.missed{margin-top:8px;font-size:.92rem;}
+.missline{color:var(--bad);margin:4px 0;}
+.okline{color:var(--good);margin:4px 0;}
+details{margin:10px 0;}
+summary{cursor:pointer;color:var(--accent);font-size:.92rem;}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.verdict{display:inline-block;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;}
+.verdict.ok{background:var(--good-bg);color:var(--good);}
+.verdict.no{background:var(--warn-bg);color:var(--warn);}
+.rowlist,.leadlist{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;}
+.r{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:6px;background:var(--bg);}
+.r.ok{background:var(--good-bg);}
+.r.unk{background:var(--warn-bg);}
+.r.dup{background:var(--bg);color:var(--muted);}
+.mk{font-weight:700;min-width:1.2em;}
+.leadlist li{display:flex;gap:8px;padding:6px 10px;border-radius:6px;background:var(--bg);}
+.leadlist li.hit{background:var(--good-bg);}
+.leadlist li.miss{background:var(--bad-bg);}
+@media (max-width:560px){
+  #app{padding:14px 12px 48px;}
+  .card{padding:16px 14px 12px;}
+  .study{grid-template-columns:1fr;}
+  .qtext{font-size:1.2rem;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const I=(k,n,a)=>({k,n,a:a?a.split("|"):[]});
+const C=(n,items)=>({n,items});
+
+const FW=[
+{id:"palp",name:"Palpitations",sym:"palpitations",src:"Session 1",
+ tip:"Seven buckets: cardiac, oxygen mismatch, high output, metabolic and endocrine, substances, medications, psychiatric.",
+ cats:[
+ C("Cardiac",[
+  I("afib","Atrial fibrillation / flutter","afib|a fib|af|atrial fibrillation|atrial flutter|flutter|aflutter"),
+  I("svt","Supraventricular tachycardia (AVNRT, AVRT)","svt|psvt|avnrt|avrt|supraventricular tachycardia|paroxysmal supraventricular tachycardia|atrial tachycardia|junctional tachycardia|wpw|wolff parkinson white"),
+  I("vt","Ventricular tachycardia","vt|vtach|v tach|ventricular tachycardia|ventricular arrhythmia|torsades|long qt"),
+  I("ect","Ectopic beats (PACs, PVCs)","pvc|pvcs|pac|pacs|ectopy|ectopic beats|premature beats|premature ventricular contractions|premature atrial contractions|extrasystoles"),
+  I("brady","Bradyarrhythmia / conduction disease","bradycardia|bradyarrhythmia|sick sinus syndrome|sick sinus|av block|heart block|conduction abnormality|conduction disease|sinus node dysfunction|tachy brady syndrome"),
+  I("struct","Structural heart disease / cardiomyopathy","cardiomyopathy|structural heart disease|heart failure|chf|valvular disease|valvular heart disease|hypertrophic cardiomyopathy|left ventricular hypertrophy|mitral regurgitation|aortic stenosis"),
+  I("mvp","Mitral valve prolapse","mvp|mitral valve prolapse|mitral prolapse"),
+  I("myx","Atrial myxoma","atrial myxoma|myxoma|cardiac tumor")]),
+ C("Oxygenation mismatch",[
+  I("hypox","Hypoxia","hypoxia|hypoxemia|low oxygen"),
+  I("lung","Chronic lung disease (COPD)","copd|chronic lung disease|lung disease|asthma|emphysema|ild|interstitial lung disease"),
+  I("decond","Deconditioning","deconditioning|deconditioned|poor fitness"),
+  I("pe","Pulmonary embolism","pe|pulmonary embolism|pulmonary embolus")]),
+ C("High-output states",[
+  I("preg","Pregnancy","pregnancy|pregnant|normal pregnancy"),
+  I("anemia","Anemia","anemia|iron deficiency anemia|iron deficiency|blood loss|gi bleed"),
+  I("fever","Fever / infection / sepsis","fever|infection|sepsis|febrile illness")]),
+ C("Metabolic and endocrine",[
+  I("hypogly","Hypoglycemia","hypoglycemia|low blood sugar|low glucose"),
+  I("hyperthy","Hyperthyroidism","hyperthyroidism|thyrotoxicosis|graves|graves disease|thyroid storm|overactive thyroid|toxic nodule|thyroiditis"),
+  I("pheo","Pheochromocytoma","pheochromocytoma|pheo|paraganglioma")]),
+ C("Substances",[
+  I("coc","Cocaine","cocaine|crack"),
+  I("caff","Caffeine","caffeine|energy drinks|coffee"),
+  I("etoh","Alcohol (intoxication / withdrawal)","alcohol|alcohol withdrawal|alcohol use|alcohol intoxication|etoh|holiday heart|delirium tremens"),
+  I("amph","Amphetamines / stimulants","amphetamines|amphetamine|adderall|stimulants|methamphetamine|meth|mdma|ecstasy"),
+  I("nic","Nicotine","nicotine|smoking|tobacco|vaping")]),
+ C("Medications",[
+  I("symp","Sympathomimetics (decongestants, albuterol)","sympathomimetics|sympathomimetic|decongestant|pseudoephedrine|albuterol|beta agonist|beta agonists|excess levothyroxine|thyroid replacement"),
+  I("vasod","Vasodilators","vasodilators|vasodilator|hydralazine|nitrates|minoxidil|calcium channel blocker"),
+  I("antichol","Anticholinergics","anticholinergics|anticholinergic|diphenhydramine|tricyclic antidepressants|atropine"),
+  I("bbw","Beta-blocker withdrawal","beta blocker withdrawal|bb withdrawal|stopping beta blocker|abrupt beta blocker cessation|beta blocker discontinuation|clonidine withdrawal")]),
+ C("Psychiatric",[
+  I("gad","Generalized anxiety disorder","anxiety|gad|generalized anxiety|generalized anxiety disorder"),
+  I("panic","Panic disorder","panic disorder|panic attacks|panic attack|panic"),
+  I("somat","Somatization disorder","somatization|somatization disorder|somatic symptom disorder|somatoform")])
+ ]},
+
+{id:"poly",name:"Polyuria",sym:"polyuria",src:"Session 2",
+ tip:"Solute diuresis versus water diuresis. Diabetes insipidus splits into central and nephrogenic, each with its own causes.",
+ cats:[
+ C("Solute diuresis",[
+  I("hyperglyc","Hyperglycemia / diabetes mellitus","diabetes|diabetes mellitus|dm|hyperglycemia|uncontrolled diabetes|new onset diabetes|type 2 diabetes|type 1 diabetes|dka|hhs|glucosuria"),
+  I("sglt2","SGLT2 inhibitor","sglt2|sglt2 inhibitor|sglt2 inhibitors|empagliflozin|dapagliflozin|canagliflozin|gliflozin"),
+  I("postatn","Post-ATN / post-obstructive diuresis","post atn diuresis|recovering atn|resolution of azotemia|recovery phase of atn|post obstructive diuresis|postobstructive diuresis|post atn|diuretic phase of atn|relief of obstruction"),
+  I("urea","Excess urea (protein load / exogenous urea)","excess urea|urea|high protein diet|protein supplements|exogenous urea|bodybuilders|tube feeds|high protein"),
+  I("catab","Tissue catabolism (glucocorticoids)","catabolism|tissue catabolism|glucocorticoids|steroids|prednisone|cushing|cushing syndrome|hypercatabolic state"),
+  I("sodium","Sodium load (salt / IV saline)","sodium load|salt load|excess salt|iv saline|saline|iv fluids|volume expansion|high salt intake|sodium"),
+  I("mannitol","Mannitol","mannitol|osmotic diuretics|contrast"),
+  I("diur","Diuretics","diuretics|diuretic|furosemide|lasix|loop diuretic|thiazide|hctz")]),
+ C("Water diuresis",[
+  I("psych","Psychogenic polydipsia","psychogenic polydipsia|primary polydipsia|polydipsia|compulsive water drinking|excess water intake"),
+  I("cdi","Central diabetes insipidus","central di|central diabetes insipidus|cdi|neurogenic di|neurogenic diabetes insipidus|diabetes insipidus|di"),
+  I("ndi","Nephrogenic diabetes insipidus","nephrogenic di|nephrogenic diabetes insipidus|ndi")]),
+ C("Causes of nephrogenic DI",[
+  I("lith","Lithium","lithium|lithium toxicity"),
+  I("hyperca","Hypercalcemia","hypercalcemia|high calcium|hyperparathyroidism|primary hyperparathyroidism|elevated calcium"),
+  I("hypok","Hypokalemia","hypokalemia|low potassium"),
+  I("ampho","Amphotericin B","amphotericin|amphotericin b|ampho"),
+  I("scd","Sickle cell disease / trait","sickle cell|sickle cell disease|sickle cell trait"),
+  I("obstr","Post-obstructive / tubulointerstitial disease","obstruction|tubulointerstitial disease|chronic kidney disease|polycystic kidney disease|tubular disease|obstructive uropathy|demeclocycline|cidofovir")]),
+ C("Causes of central DI",[
+  I("pit","Pituitary / hypothalamic tumor","pituitary tumor|pituitary adenoma|craniopharyngioma|hypothalamic tumor|brain tumor|tumor|metastasis"),
+  I("head","Head trauma / neurosurgery","head trauma|trauma|traumatic brain injury|tbi|pituitary surgery|neurosurgery|transsphenoidal surgery"),
+  I("infil","Infiltrative disease (sarcoid, LCH)","sarcoidosis|sarcoid|infiltrative disease|langerhans cell histiocytosis|histiocytosis|hypophysitis|autoimmune hypophysitis"),
+  I("cns","CNS infection / inflammation","meningitis|encephalitis|cns infection|tb meningitis"),
+  I("stroke","Stroke / hypoxic brain injury","stroke|hypoxic brain injury|anoxic brain injury|cva|sheehan syndrome|aneurysm")])
+ ]},
+
+{id:"aki",name:"Acute kidney injury",sym:"acute kidney injury",src:"Session 3",
+ tip:"Pre-renal, intrinsic (glomerular, tubular, vascular, interstitial), post-renal.",
+ cats:[
+ C("Pre-renal",[
+  I("hypovol","True hypovolemia (dehydration, hemorrhage, GI loss)","hypovolemia|dehydration|volume depletion|hemorrhage|bleeding|gi losses|vomiting|diarrhea|prerenal|prerenal azotemia|pre renal|pre renal azotemia|burns"),
+  I("eabv","Low effective arterial volume (cirrhosis, nephrotic)","hepatorenal syndrome|hepatorenal|cirrhosis|nephrotic syndrome|decreased eabv|low eabv|third spacing|distributive shock|vasodilation"),
+  I("co","Low cardiac output (heart failure, cardiorenal)","heart failure|cardiorenal|cardiorenal syndrome|low cardiac output|cardiogenic shock|chf|decreased cardiac output|myocardial infarction"),
+  I("rv","Renovascular disease (renal artery stenosis / thrombosis)","renal artery stenosis|renovascular disease|renal artery thrombosis|renal artery occlusion|renal vein thrombosis|bilateral renal artery stenosis|ras"),
+  I("hemo","Hemodynamic drugs (NSAIDs, ACEi / ARB)","nsaids|nsaid|ace inhibitor|ace inhibitors|acei|arb|ibuprofen|lisinopril|calcineurin inhibitors|hemodynamic aki")]),
+ C("Glomerular",[
+  I("lupus","Lupus nephritis (SLE)","lupus|sle|lupus nephritis|systemic lupus erythematosus"),
+  I("pign","Post-infectious glomerulonephritis","post infectious glomerulonephritis|post streptococcal glomerulonephritis|psgn|pign|post infectious gn|post streptococcal gn|infection related glomerulonephritis|glomerulonephritis|gn|nephritic syndrome"),
+  I("iga","IgA nephropathy / HSP","iga nephropathy|igan|iga vasculitis|hsp|henoch schonlein purpura|berger disease"),
+  I("mpgn","MPGN / cryoglobulinemia / endocarditis GN","mpgn|membranoproliferative glomerulonephritis|cryoglobulinemia|endocarditis|endocarditis associated glomerulonephritis|hepatitis c glomerulonephritis|cryoglobulinemic glomerulonephritis"),
+  I("gbm","Anti-GBM disease (Goodpasture)","anti gbm|anti gbm disease|goodpasture|goodpastures|goodpasture syndrome"),
+  I("anca","ANCA vasculitis (GPA, MPA, EGPA)","anca vasculitis|anca|gpa|mpa|egpa|granulomatosis with polyangiitis|wegener|microscopic polyangiitis|eosinophilic granulomatosis with polyangiitis|churg strauss|pauci immune|pauci immune glomerulonephritis|rapidly progressive glomerulonephritis|rpgn|vasculitis")]),
+ C("Tubular",[
+  I("atni","ATN, ischemic or septic","atn|acute tubular necrosis|ischemic atn|septic atn|ischemia|renal ischemia|shock|hypotension|prolonged hypotension|sepsis|septic shock"),
+  I("atnt","ATN, toxic (contrast, aminoglycosides, cisplatin)","toxic atn|contrast nephropathy|contrast induced nephropathy|contrast induced aki|aminoglycosides|aminoglycoside|gentamicin|vancomycin|cisplatin|nephrotoxins|nephrotoxic drugs|nephrotoxic medications|drug toxicity|iv contrast|contrast"),
+  I("pig","Pigment nephropathy (rhabdomyolysis, hemolysis)","rhabdomyolysis|rhabdo|myoglobinuria|hemoglobinuria|pigment nephropathy|hemolysis|crush injury"),
+  I("para","Cast nephropathy (myeloma / paraproteins)","multiple myeloma|myeloma|myeloma kidney|cast nephropathy|paraproteins|light chain|light chain cast nephropathy|paraproteinemia"),
+  I("cryst","Crystal nephropathy (urate, tumor lysis, ethylene glycol)","crystalluria|crystal nephropathy|tumor lysis syndrome|tls|uric acid nephropathy|ethylene glycol|acyclovir|methotrexate|oxalate|crystal induced")]),
+ C("Vascular",[
+  I("tma","TTP / HUS (thrombotic microangiopathy)","ttp|hus|thrombotic microangiopathy|tma|hemolytic uremic syndrome|thrombotic thrombocytopenic purpura|maha|dic"),
+  I("aps","Antiphospholipid syndrome","aps|antiphospholipid syndrome|antiphospholipid antibody syndrome"),
+  I("mht","Malignant hypertension","malignant hypertension|hypertensive emergency|hypertensive nephrosclerosis|accelerated hypertension|severe hypertension"),
+  I("chol","Cholesterol emboli","cholesterol emboli|atheroembolic|atheroembolic disease|cholesterol embolization"),
+  I("scl","Scleroderma renal crisis","scleroderma|scleroderma renal crisis|systemic sclerosis")]),
+ C("Interstitial",[
+  I("ain","Drug-induced AIN (antibiotics, PPIs, NSAIDs)","ain|acute interstitial nephritis|drug induced ain|interstitial nephritis|allergic interstitial nephritis|tmp smx|ppi|ppis|penicillin|beta lactam|antibiotics|proton pump inhibitors|drug reaction|sulfa"),
+  I("pyelo","Pyelonephritis / infectious interstitial nephritis","pyelonephritis|acute pyelonephritis|leptospirosis|legionella|tb|tuberculosis|renal tuberculosis|infectious interstitial nephritis|kidney infection|uti|urinary tract infection|hantavirus|bk virus"),
+  I("immain","Immune interstitial nephritis (Sjögren, sarcoid, IgG4)","sjogren|sjogren syndrome|sjogrens|sarcoid|sarcoidosis|igg4 related disease|igg4 rd|igg4|tinu|tubulointerstitial nephritis and uveitis")]),
+ C("Post-renal",[
+  I("ureter","Ureteral obstruction (stone, tumor, retroperitoneal fibrosis)","kidney stone|kidney stones|nephrolithiasis|ureteral stone|ureteral obstruction|ureterolithiasis|renal stone|retroperitoneal fibrosis|ureteral stricture|ureteral tumor|hydronephrosis|obstructive uropathy|obstruction|postrenal|post renal|post renal azotemia|stones|obstructive nephropathy|pelvic mass|cervical cancer"),
+  I("bladder","Bladder outlet obstruction (BPH, neurogenic bladder)","bph|benign prostatic hyperplasia|urinary retention|bladder outlet obstruction|neurogenic bladder|prostate cancer|bladder cancer|enlarged prostate|anticholinergic urinary retention|clot retention"),
+  I("urethra","Urethral obstruction (stricture, posterior valves)","urethral stricture|urethral obstruction|posterior urethral valves|phimosis|urethral stenosis|foley obstruction|blocked catheter|catheter obstruction")])
+ ]},
+
+{id:"dysp",name:"Dyspnea",sym:"dyspnea",src:"Session 4",
+ tip:"The dyspnea pyramid: pulmonary, cardiac, hematologic, acid–base. Hyperthyroidism is the extra from the guide.",
+ cats:[
+ C("Pulmonary",[
+  I("copd","COPD","copd|chronic obstructive pulmonary disease|emphysema|chronic bronchitis|bronchitis"),
+  I("asthma","Asthma","asthma|asthma exacerbation|reactive airway disease|bronchospasm"),
+  I("airway","Airway obstruction (compression, laryngeal edema)","airway obstruction|airway compression|laryngeal edema|laryngospasm|angioedema|anaphylaxis|foreign body|foreign body aspiration|upper airway obstruction|tracheal stenosis|goiter|epiglottitis|croup|vocal cord dysfunction"),
+  I("effusion","Pleural effusion","pleural effusion|effusion|empyema|hemothorax"),
+  I("pe","Pulmonary embolism","pe|pulmonary embolism|pulmonary embolus|pulmonary thromboembolism"),
+  I("pna","Pneumonia","pneumonia|pna|community acquired pneumonia|lung infection|covid|covid 19|influenza|pcp|pneumocystis"),
+  I("ild","Interstitial lung disease","ild|interstitial lung disease|pulmonary fibrosis|ipf|sarcoidosis|hypersensitivity pneumonitis|pneumoconiosis|asbestosis"),
+  I("ptx","Pneumothorax","pneumothorax|ptx|tension pneumothorax|collapsed lung"),
+  I("ards","ARDS","ards|acute respiratory distress syndrome|noncardiogenic pulmonary edema"),
+  I("dah","Diffuse alveolar hemorrhage","dah|diffuse alveolar hemorrhage|alveolar hemorrhage|pulmonary hemorrhage|goodpasture|vasculitis|hemoptysis"),
+  I("aspir","Aspiration","aspiration|aspiration pneumonitis|aspiration pneumonia")]),
+ C("Cardiac",[
+  I("tamp","Cardiac tamponade","tamponade|cardiac tamponade|pericardial effusion|pericarditis|constrictive pericarditis"),
+  I("mi","Myocardial infarction / ischemia","mi|myocardial infarction|acs|acute coronary syndrome|angina|cad|coronary artery disease|heart attack|ischemia|unstable angina"),
+  I("arr","Arrhythmia (AF with RVR)","arrhythmia|atrial fibrillation|afib|af|svt|ventricular tachycardia|bradycardia|tachyarrhythmia|a fib with rvr"),
+  I("hf","Heart failure (left, right, valvular, pulmonary HTN)","heart failure|chf|hf|hfref|hfpef|pulmonary hypertension|pulmonary htn|valvular disease|valvular heart disease|cardiomyopathy|mitral regurgitation|aortic stenosis|cor pulmonale|decompensated heart failure|right heart failure|left heart failure|congestive heart failure|pulmonary edema|restrictive cardiomyopathy")]),
+ C("Hematologic",[
+  I("anemia","Anemia","anemia|severe anemia|blood loss"),
+  I("methb","Methemoglobinemia","methemoglobinemia|methb|methemoglobin|dapsone toxicity"),
+  I("co","Carbon monoxide poisoning","carbon monoxide|co poisoning|carbon monoxide poisoning|co toxicity"),
+  I("cn","Cyanide toxicity","cyanide|cyanide toxicity|cyanide poisoning|nitroprusside toxicity")]),
+ C("Acid–base",[
+  I("macid","Metabolic acidosis","metabolic acidosis|dka|diabetic ketoacidosis|lactic acidosis|uremia|toxic ingestion|salicylate toxicity|renal failure|aspirin overdose|aspirin toxicity|methanol"),
+  I("ralk","Respiratory alkalosis (anxiety, pain)","respiratory alkalosis|anxiety|panic attack|panic disorder|hyperventilation|pain|anxiety attack")]),
+ C("Other",[
+  I("hyperthy","Hyperthyroidism (thyrotoxicosis)","hyperthyroidism|thyrotoxicosis|graves|graves disease|thyroid storm")])
+ ]},
+
+{id:"edema",name:"Edema",sym:"edema",src:"Session 5",
+ tip:"Starling forces: hydrostatic pressure up, permeability up, oncotic pressure down, lymphatic drainage down.",
+ cats:[
+ C("Increased hydrostatic pressure",[
+  I("volexp","Volume expansion (IV fluids, pregnancy, Na retention)","volume overload|volume expansion|iv fluids|pregnancy|sodium retention|excess iv fluids|fluid overload|preeclampsia"),
+  I("hf","Heart failure","heart failure|chf|congestive heart failure|right heart failure|right sided heart failure|cardiomyopathy|constrictive pericarditis|restrictive cardiomyopathy"),
+  I("ph","Pulmonary hypertension","pulmonary hypertension|pulmonary htn|pah|cor pulmonale"),
+  I("bc","Budd–Chiari syndrome","budd chiari|budd chiari syndrome|hepatic vein thrombosis|hepatic vein obstruction"),
+  I("portal","Portal hypertension","portal hypertension|portal vein thrombosis|ascites|portal htn"),
+  I("ivc","Venous obstruction (DVT, IVC thrombus or mass)","dvt|deep vein thrombosis|ivc thrombus|ivc obstruction|ivc compression|venous thrombosis|venous obstruction|iliac vein compression|may thurner|may thurner syndrome|thrombus|iliofemoral dvt|venous thromboembolism|vte"),
+  I("vi","Chronic venous insufficiency","venous insufficiency|chronic venous insufficiency|cvi|venous stasis|stasis dermatitis|varicose veins|venous stasis disease"),
+  I("iah","Intra-abdominal hypertension (mass, fluid)","intra abdominal hypertension|abdominal compartment syndrome|intraabdominal mass|abdominal mass|tense ascites|pelvic tumor|ovarian mass")]),
+ C("Increased permeability",[
+  I("inf","Infection (cellulitis)","infection|cellulitis|localized infection|erysipelas|abscess|necrotizing fasciitis|sepsis|osteomyelitis"),
+  I("ana","Anaphylaxis / angioedema","anaphylaxis|angioedema|allergic reaction|hereditary angioedema|ace inhibitor angioedema|urticaria|hives"),
+  I("inflam","Systemic inflammation / autoimmune disease","autoimmune disease|systemic inflammation|lupus|vasculitis|rheumatoid arthritis|sle|inflammatory disease|burns|pancreatitis|capillary leak syndrome|systemic capillary leak|dermatomyositis|scleroderma|gout"),
+  I("malig","Malignancy (omental carcinomatosis)","malignancy|cancer|carcinomatosis|omental carcinomatosis|peritoneal carcinomatosis|tumor|malignant ascites|lymphoma|metastatic disease")]),
+ C("Decreased oncotic pressure",[
+  I("cirr","Cirrhosis / liver failure","cirrhosis|liver failure|liver disease|chronic liver disease|hepatic failure|hypoalbuminemia|end stage liver disease|alcoholic liver disease"),
+  I("neph","Nephrotic syndrome","nephrotic syndrome|nephrotic|proteinuria|glomerular disease|membranous nephropathy|minimal change disease|fsgs|diabetic nephropathy|nephrotic range proteinuria"),
+  I("pleg","Protein-losing enteropathy","protein losing enteropathy|ple|celiac disease|crohn|inflammatory bowel disease|intestinal lymphangiectasia|menetrier disease|celiac"),
+  I("ckd","Chronic kidney disease","ckd|chronic kidney disease|renal failure|kidney disease|end stage renal disease|esrd|kidney failure|aki"),
+  I("malnut","Malnutrition (kwashiorkor)","malnutrition|kwashiorkor|protein malnutrition|starvation|poor nutrition|anorexia nervosa|refeeding syndrome|beriberi|wet beriberi"),
+  I("hypothy","Hypothyroidism (myxedema)","hypothyroidism|myxedema|pretibial myxedema|thyroid disease|graves dermopathy|underactive thyroid")]),
+ C("Decreased lymphatic drainage",[
+  I("lmass","Mass compression of lymphatics (thoracic duct, nodes)","lymphatic obstruction|thoracic duct obstruction|thoracic duct compression|lymph node mass|lymphatic compression|tumor compression|lymph node compression|retroperitoneal mass|lymphadenopathy"),
+  I("postsurg","Post-surgical / radiation lymphedema (mastectomy)","lymphedema|mastectomy|post mastectomy lymphedema|lymph node dissection|radiation|radiation lymphedema|axillary dissection|post surgical lymphedema|secondary lymphedema|post surgical swelling"),
+  I("prim","Primary lymphedema / filariasis","primary lymphedema|filariasis|milroy disease|meige disease|lymphatic filariasis|elephantiasis|congenital lymphedema|lymphatic malformation")])
+ ]},
+
+{id:"diar",name:"Diarrhea",sym:"diarrhea",src:"Session 7",
+ tip:"Acute: viral, toxin, bacterial, parasitic, antibiotic-associated. Chronic: watery (secretory, osmotic, functional), fatty, or inflammatory.",
+ cats:[
+ C("Acute: viral and preformed toxin",[
+  I("vir","Viral gastroenteritis (norovirus, rotavirus)","norovirus|rotavirus|viral gastroenteritis|adenovirus|astrovirus|sapovirus|stomach flu|viral"),
+  I("bcer","Bacillus cereus","bacillus cereus|b cereus|fried rice"),
+  I("staph","Staphylococcus aureus food poisoning","staph aureus|staphylococcus aureus|s aureus|staph food poisoning|staph|food poisoning|preformed toxin"),
+  I("cperf","Clostridium perfringens","clostridium perfringens|c perfringens|perfringens")]),
+ C("Acute: bacterial and parasitic",[
+  I("etec","ETEC (traveler’s diarrhea)","etec|enterotoxigenic e coli|enterotoxigenic escherichia coli|travelers diarrhea|travellers diarrhea|e coli|escherichia coli|epec|eiec"),
+  I("shig","Shigella","shigella|shigellosis"),
+  I("salm","Nontyphoidal Salmonella","salmonella|nontyphoidal salmonella|nts|typhoid|typhoid fever"),
+  I("campy","Campylobacter","campylobacter|campylobacter jejuni"),
+  I("vibrio","Vibrio cholerae (cholera)","cholera|vibrio cholerae|vibrio|vibrio parahaemolyticus"),
+  I("stec","EHEC / STEC (E. coli O157:H7)","ehec|stec|e coli o157|o157 h7|shiga toxin e coli|enterohemorrhagic e coli|hemolytic uremic syndrome|hus"),
+  I("yers","Yersinia","yersinia|yersiniosis|yersinia enterocolitica"),
+  I("giardia","Giardia","giardia|giardiasis|giardia lamblia"),
+  I("crypto","Cryptosporidium","cryptosporidium|crypto|cryptosporidiosis"),
+  I("cyclo","Cyclospora","cyclospora|cyclospora cayetanensis|cyclosporiasis"),
+  I("ameba","Entamoeba histolytica","entamoeba histolytica|amebiasis|amoebiasis|amebic dysentery|e histolytica|amoeba")]),
+ C("Antibiotic-associated",[
+  I("cdiff","Clostridioides difficile","c diff|cdiff|c difficile|clostridium difficile|clostridioides difficile|pseudomembranous colitis|cdi"),
+  I("aad","Non–C. diff antibiotic-associated diarrhea","antibiotic associated diarrhea|aad|antibiotics|antibiotic diarrhea|dysbiosis|post antibiotic diarrhea")]),
+ C("Chronic secretory",[
+  I("etoh","Alcoholism","alcohol|alcoholism|alcohol use|chronic alcohol use"),
+  I("bam","Bile acid malabsorption","bile acid malabsorption|bile acid diarrhea|bam|ileal resection|bile acids|cholecystectomy|post cholecystectomy diarrhea"),
+  I("mc","Microscopic colitis","microscopic colitis|lymphocytic colitis|collagenous colitis"),
+  I("net","Neuroendocrine tumors (gastrinoma, VIPoma, carcinoid)","neuroendocrine tumor|neuroendocrine tumors|carcinoid|carcinoid syndrome|vipoma|gastrinoma|zollinger ellison|zollinger ellison syndrome|mastocytosis|net|medullary thyroid cancer|somatostatinoma"),
+  I("meds","Medications","medications|medication side effect|drug induced diarrhea|metformin|colchicine|ssri|nsaids|ppi|ace inhibitors|olmesartan|olmesartan enteropathy"),
+  I("lax","Non-osmotic laxatives (senna, docusate)","laxatives|laxative abuse|senna|docusate|stimulant laxatives|laxative use|bisacodyl|colace"),
+  I("postsurg","Post-surgical (vagotomy, resection)","postsurgical|post surgical|vagotomy|intestinal resection|bowel resection|post resection diarrhea|dumping syndrome|gastrectomy"),
+  I("vasc","Vasculitis","vasculitis"),
+  I("hyperthy","Hyperthyroidism","hyperthyroidism|thyrotoxicosis|graves|graves disease|endocrine disorders|addison disease|adrenal insufficiency")]),
+ C("Chronic osmotic",[
+  I("lact","Lactose intolerance / carbohydrate malabsorption","lactose intolerance|lactose|carbohydrate malabsorption|fructose malabsorption|fructose intolerance|lactase deficiency|sucrase isomaltase deficiency|fodmap"),
+  I("oslax","Osmotic laxatives / antacids (Mg, phosphate)","osmotic laxatives|magnesium|antacids|magnesium antacids|phosphate|miralax|polyethylene glycol|lactulose|sodium phosphate|milk of magnesia"),
+  I("sugar","Sugar alcohols (sorbitol, xylitol)","sugar alcohols|sorbitol|xylitol|mannitol|artificial sweeteners|sugar free gum|sugar free candy")]),
+ C("Functional",[
+  I("ibs","Irritable bowel syndrome","ibs|irritable bowel syndrome|ibs d|functional diarrhea|post infectious ibs")]),
+ C("Fatty: malabsorption",[
+  I("celiac","Celiac disease","celiac|celiac disease|celiac sprue|gluten sensitivity|gluten enteropathy|sprue"),
+  I("sibo","Small intestinal bacterial overgrowth","sibo|small intestinal bacterial overgrowth|bacterial overgrowth|small bowel bacterial overgrowth"),
+  I("whip","Whipple disease","whipple|whipples disease|whipple disease|tropheryma whipplei"),
+  I("trop","Tropical sprue","tropical sprue|environmental enteropathy"),
+  I("sbs","Short bowel syndrome","short bowel syndrome|short bowel|sbs"),
+  I("bypass","Gastric bypass / bariatric surgery","gastric bypass|bariatric surgery|roux en y|bypass|sleeve gastrectomy|jejunoileal bypass"),
+  I("amyl","Amyloidosis","amyloidosis|amyloid|al amyloid"),
+  I("lymph","Lymphatic damage (lymphoma, congestive HF)","lymphoma|intestinal lymphangiectasia|lymphangiectasia|lymphatic obstruction|congestive heart failure|heart failure|lymphatic damage|gut lymphoma"),
+  I("fatmed","Orlistat / acarbose","orlistat|xenical|acarbose|precose|fat absorption inhibitors|alli"),
+  I("isch","Mesenteric ischemia","mesenteric ischemia|chronic mesenteric ischemia|intestinal angina|ischemic bowel|ischemic colitis")]),
+ C("Fatty: maldigestion",[
+  I("pei","Pancreatic exocrine insufficiency / pancreatitis","pancreatic insufficiency|pancreatic exocrine insufficiency|exocrine pancreatic insufficiency|chronic pancreatitis|pancreatitis|cystic fibrosis|pancreatic cancer|pei|pancreatic enzyme deficiency"),
+  I("bile","Inadequate luminal bile acids (hepatobiliary disease)","bile acid deficiency|biliary obstruction|cholestasis|liver disease|hepatobiliary disease|primary biliary cholangitis|pbc|primary sclerosing cholangitis|psc|cirrhosis|inadequate bile acids|bile duct obstruction|cholestatic liver disease|biliary atresia"),
+  I("gast","Loss of regulated gastric emptying","rapid gastric emptying|dumping|loss of regulated gastric emptying|gastric emptying|postgastrectomy")]),
+ C("Inflammatory",[
+  I("crohn","Crohn disease","crohn|crohns|crohn disease|crohns disease|ileocolitis|inflammatory bowel disease|ibd"),
+  I("uc","Ulcerative colitis","ulcerative colitis|uc"),
+  I("divert","Diverticulitis","diverticulitis|diverticular disease"),
+  I("invas","Invasive infection (TB, CMV, HSV)","tuberculosis|intestinal tuberculosis|cmv|cytomegalovirus|cmv colitis|hsv|herpes simplex|ulcerating viral infection|tb|invasive bacterial infection|invasive parasitic infection"),
+  I("neop","Colon cancer / villous adenoma","colon cancer|colorectal cancer|colon carcinoma|villous adenoma|neoplasia|colon neoplasm|villous adenocarcinoma|colon mass"),
+  I("rad","Radiation colitis / enteritis","radiation colitis|radiation enteritis|radiation|pelvic radiation")])
+ ]},
+
+{id:"inf",name:"Infertility",sym:"infertility",src:"Session 8",
+ tip:"Ovulatory function and ovarian reserve, anatomic factors, male factor, plus unexplained. Evaluate both partners in parallel.",
+ cats:[
+ C("Ovulatory function and reserve",[
+  I("pmos","PMOS (formerly PCOS)","pmos|pcos|polycystic ovary syndrome|polycystic ovarian syndrome|polyendocrine metabolic ovarian syndrome|polycystic ovaries"),
+  I("poi","Primary ovarian insufficiency","poi|primary ovarian insufficiency|premature ovarian failure|ovarian failure|premature ovarian insufficiency|pof|premature menopause|turner syndrome|fragile x premutation"),
+  I("dor","Diminished ovarian reserve / advanced age","diminished ovarian reserve|dor|advanced maternal age|age related infertility|low amh|decreased ovarian reserve|age|ovarian aging"),
+  I("prl","Hyperprolactinemia / prolactinoma","hyperprolactinemia|prolactinoma|high prolactin|pituitary adenoma|pituitary tumor|elevated prolactin|medication induced hyperprolactinemia"),
+  I("thy","Thyroid disease (hypo or hyper)","thyroid disease|hypothyroidism|hyperthyroidism|thyroid dysfunction|thyroid|thyroid disorder|hashimoto|graves"),
+  I("obes","Obesity-related anovulation","obesity|obesity related anovulation|anovulation|obesity related infertility|high bmi|weight related anovulation|insulin resistance|metabolic syndrome"),
+  I("hypoth","Hypothalamic amenorrhea / low BMI","hypothalamic amenorrhea|anorexia nervosa|anorexia|low bmi|eating disorder|female athlete triad|functional hypothalamic amenorrhea|excessive exercise|underweight|hypogonadotropic hypogonadism|kallmann syndrome"),
+  I("theca","Hyperthecosis","hyperthecosis|ovarian hyperthecosis"),
+  I("cah","Nonclassic congenital adrenal hyperplasia","nonclassic cah|cah|congenital adrenal hyperplasia|21 hydroxylase deficiency|late onset cah|nonclassic congenital adrenal hyperplasia"),
+  I("cush","Cushing syndrome / androgen-secreting tumor","cushing|cushing syndrome|cushings|androgen secreting tumor|ovarian tumor|adrenal tumor|sertoli leydig cell tumor|virilizing tumor|adrenal adenoma|androgen secreting adrenal tumor")]),
+ C("Anatomic factors",[
+  I("tubal","Tubal factor (prior STI / PID)","tubal factor|tubal disease|pid|pelvic inflammatory disease|sti|chlamydia|gonorrhea|hydrosalpinx|tubal obstruction|tubal occlusion|blocked tubes|tubal infertility|prior ectopic|tubal ligation|salpingitis|pelvic adhesions|adhesions"),
+  I("fib","Uterine fibroids","fibroids|uterine fibroids|leiomyoma|leiomyomas|submucosal fibroids"),
+  I("anom","Uterine anomalies (septate, bicornuate)","uterine anomalies|uterine anomaly|septate uterus|bicornuate uterus|congenital uterine anomaly|mullerian anomalies|anatomic variants|uterine septum|anatomic abnormality|uterine abnormality|didelphys|asherman|asherman syndrome|intrauterine adhesions|endometrial polyps|polyps|uterine factor"),
+  I("endo","Endometriosis","endometriosis|endometrioma|adenomyosis"),
+  I("cerv","Cervical stenosis / cervical factor","cervical stenosis|cervical factor|cervical mucus|cervical infection|cervicitis|cervical insufficiency")]),
+ C("Male factor",[
+  I("hypog","Male hypogonadism","male hypogonadism|hypogonadism|low testosterone|klinefelter|klinefelter syndrome|androgen deficiency|testosterone use|anabolic steroids|steroid use"),
+  I("tubule","Seminiferous tubule dysfunction (varicocele, testicular failure)","seminiferous tubule dysfunction|varicocele|testicular failure|oligospermia|azoospermia|male factor|male factor infertility|abnormal semen analysis|cryptorchidism|mumps orchitis|testicular injury|poor sperm quality|low sperm count|abnormal sperm|oligozoospermia|teratospermia|asthenospermia|gonadotoxin|chemotherapy"),
+  I("post","Post-testicular defects (obstruction, vasectomy, CBAVD)","post testicular defects|obstructive azoospermia|vasectomy|cbavd|congenital absence of vas deferens|cystic fibrosis|epididymitis|vas deferens obstruction|ejaculatory duct obstruction|retrograde ejaculation|vasal obstruction"),
+  I("coital","Coital problems (erectile or ejaculatory dysfunction)","coital problems|erectile dysfunction|ed|ejaculatory dysfunction|penile curvature|peyronie disease|peyronies|sexual dysfunction|premature ejaculation|vaginismus|timing of intercourse|infrequent intercourse|lubricants|dyspareunia|anejaculation")]),
+ C("Unexplained",[
+  I("unex","Unexplained infertility","unexplained infertility|unexplained|idiopathic infertility")])
+ ]},
+
+{id:"abd",name:"Abdominal pain",sym:"abdominal pain",src:"Session 9",
+ tip:"The clock face by location, then PM BAD LUNCH for the rare causes: Porphyria, Mediterranean fever, Black widow, Addison, DKA, Lead, Uremia, Narrow-angle glaucoma, Calcium, Hereditary angioedema.",
+ cats:[
+ C("RUQ",[
+  I("cholecyst","Cholecystitis","cholecystitis|acute cholecystitis|gallbladder infection"),
+  I("colic","Cholelithiasis / biliary colic","cholelithiasis|gallstones|biliary colic|gallstone|symptomatic cholelithiasis|gallbladder disease"),
+  I("choledo","Choledocholithiasis","choledocholithiasis|common bile duct stone|cbd stone|bile duct stone"),
+  I("cholang","Cholangitis","cholangitis|ascending cholangitis|psc|primary sclerosing cholangitis|pbc"),
+  I("hep","Hepatitis","hepatitis|viral hepatitis|alcoholic hepatitis|autoimmune hepatitis|liver abscess|hepatic abscess")]),
+ C("Epigastric",[
+  I("panc","Pancreatitis","pancreatitis|acute pancreatitis|gallstone pancreatitis|chronic pancreatitis|pancreatic cancer|pancreatic pseudocyst"),
+  I("pud","Peptic ulcer / duodenal ulcer","peptic ulcer disease|pud|peptic ulcer|duodenal ulcer|gastric ulcer|duodenitis|zollinger ellison"),
+  I("gastritis","Gastritis / esophagitis / GERD","gastritis|esophagitis|gerd|acid reflux|reflux|gastroesophageal reflux disease|dyspepsia|functional dyspepsia|hiatal hernia|gastroparesis|h pylori|esophageal spasm|boerhaave"),
+  I("cardiac","Cardiac ischemia (MI)","myocardial infarction|mi|acs|acute coronary syndrome|angina|cardiac ischemia|heart attack|pericarditis|inferior mi|unstable angina|cardiac")]),
+ C("LUQ",[
+  I("spleen","Splenic injury / infarct / rupture","splenic trauma|splenic rupture|splenic infarct|splenic infarction|splenic laceration|splenomegaly|splenic abscess|splenic injury|spleen trauma|splenic artery aneurysm|splenic vein thrombosis"),
+  I("flexure","Splenic flexure colon pathology","splenic flexure|splenic flexure syndrome|colonic obstruction|ibs|irritable bowel syndrome|splenic flexure ischemia"),
+  I("diaph","Diaphragmatic irritation / hernia","diaphragm|diaphragmatic irritation|subphrenic abscess|diaphragmatic hernia|diaphragmatic rupture|hernia|phrenic nerve irritation")]),
+ C("Thoracic (referred)",[
+  I("pna","Pneumonia (lower lobe)","pneumonia|pna|lower lobe pneumonia|empyema|pleurisy|pleuritis|pleural effusion"),
+  I("pe","Pulmonary embolism / infarct","pe|pulmonary embolism|pulmonary infarction|pulmonary embolus|pulmonary infarct")]),
+ C("Retroperitoneal",[
+  I("aaa","Aortic aneurysm / dissection","aaa|abdominal aortic aneurysm|aortic aneurysm|aortic dissection|dissection|ruptured aaa|aortic rupture"),
+  I("stone","Nephrolithiasis / renal colic","kidney stone|kidney stones|nephrolithiasis|renal colic|ureteral stone|urolithiasis|ureterolithiasis|stones|renal stone"),
+  I("rinf","Renal infarction","renal infarction|renal infarct|renal artery embolism|renal vein thrombosis|renal artery thrombosis"),
+  I("pyelo","Pyelonephritis","pyelonephritis|kidney infection|renal abscess|perinephric abscess"),
+  I("psoas","Psoas abscess","psoas abscess|iliopsoas abscess|psoas hematoma|psoas"),
+  I("rph","Retroperitoneal hematoma","retroperitoneal hematoma|retroperitoneal bleed|retroperitoneal hemorrhage|rp bleed|retroperitoneal fibrosis|retroperitoneal mass"),
+  I("asc","Ascending / descending colon pathology","colitis|ascending colon|descending colon|colon cancer|crohn|crohns disease|ulcerative colitis|ibd|inflammatory bowel disease|ischemic colitis|typhlitis|colonic pathology|infectious colitis|c diff colitis")]),
+ C("RLQ and LLQ",[
+  I("appy","Appendicitis","appendicitis|appendiceal abscess|appendix|acute appendicitis|perforated appendix"),
+  I("cecvolv","Cecal volvulus","cecal volvulus|volvulus|cecal bascule|midgut volvulus"),
+  I("divert","Diverticulitis","diverticulitis|diverticular disease|colonic diverticulitis|sigmoid diverticulitis|cecal diverticulitis|meckel diverticulum|meckel diverticulitis"),
+  I("sigvolv","Sigmoid volvulus","sigmoid volvulus")]),
+ C("Reproductive (lower quadrants)",[
+  I("pid","PID / tubo-ovarian abscess","pid|pelvic inflammatory disease|tubo ovarian abscess|toa|salpingitis|cervicitis|sti|endometritis"),
+  I("torsion","Ovarian torsion","ovarian torsion|torsion|adnexal torsion|testicular torsion"),
+  I("cyst","Ruptured / hemorrhagic ovarian cyst","ruptured ovarian cyst|ovarian cyst|hemorrhagic cyst|ruptured cyst|ovarian cyst rupture|mittelschmerz|ovarian mass|ovarian cancer|ovarian hyperstimulation|endometrioma|dysmenorrhea|endometriosis|fibroids|degenerating fibroid"),
+  I("ectopic","Ectopic pregnancy","ectopic pregnancy|ectopic|tubal pregnancy|ruptured ectopic|miscarriage|threatened abortion|spontaneous abortion")]),
+ C("Suprapubic",[
+  I("cystitis","Cystitis / UTI","cystitis|uti|urinary tract infection|bladder infection|interstitial cystitis|bladder pain syndrome|urinary retention|acute urinary retention|bladder stone|bladder cancer|bladder distension|hemorrhagic cystitis"),
+  I("urethritis","Urethritis","urethritis|prostatitis|epididymitis|chlamydia|gonorrhea|urethral stricture|std"),
+  I("proct","Proctitis","proctitis|rectal abscess|perianal abscess|anorectal disease|proctocolitis|fecal impaction|rectal pain|constipation|anal fissure|hemorrhoids")]),
+ C("Diffuse or generalized",[
+  I("sbo","Small bowel obstruction","sbo|small bowel obstruction|bowel obstruction|ileus|adhesions|incarcerated hernia|strangulated hernia|intestinal obstruction|large bowel obstruction|gallstone ileus|intussusception"),
+  I("perf","Perforated viscus","perforated viscus|perforation|bowel perforation|perforated ulcer|perforated peptic ulcer|peritonitis|perforated diverticulitis|free air|spontaneous bacterial peritonitis|sbp"),
+  I("ge","Gastroenteritis","gastroenteritis|infectious gastroenteritis|food poisoning|viral gastroenteritis|stomach flu|enteritis|infectious diarrhea|norovirus"),
+  I("mes","Mesenteric ischemia","mesenteric ischemia|acute mesenteric ischemia|chronic mesenteric ischemia|mesenteric artery occlusion|mesenteric venous thrombosis|intestinal ischemia|ischemic bowel|intestinal angina|sma embolus|sma occlusion|sma thrombosis")]),
+ C("PM BAD LUNCH (rare causes)",[
+  I("por","Porphyria","porphyria|acute intermittent porphyria|aip"),
+  I("fmf","Familial Mediterranean fever","fmf|familial mediterranean fever|mediterranean fever|periodic fever syndromes"),
+  I("bw","Black widow bite","black widow|black widow bite|latrodectus|spider bite|spider envenomation|scorpion sting|envenomation"),
+  I("add","Addison disease / adrenal crisis","addison|addison disease|addisons|adrenal insufficiency|adrenal crisis|addisonian crisis"),
+  I("dka","DKA","dka|diabetic ketoacidosis|ketoacidosis|alcoholic ketoacidosis|hyperglycemic crisis"),
+  I("lead","Lead poisoning","lead|lead poisoning|lead toxicity|plumbism|heavy metal poisoning|arsenic poisoning"),
+  I("uremia","Uremia","uremia|kidney failure|renal failure|ckd|uremic gastropathy"),
+  I("ang","Narrow-angle glaucoma","narrow angle glaucoma|acute angle closure glaucoma|angle closure glaucoma|glaucoma"),
+  I("hyperca","Hypercalcemia","hypercalcemia|high calcium|hyperparathyroidism"),
+  I("hae","Hereditary angioedema","hereditary angioedema|hae|angioedema|c1 esterase inhibitor deficiency|c1 inhibitor deficiency")])
+ ]},
+
+{id:"jaun",name:"Jaundice",sym:"jaundice",src:"Session 10",
+ tip:"Pre-hepatic (more bilirubin made), hepatic (transport, hepatocellular, intrahepatic cholestasis), post-hepatic (extrahepatic obstruction).",
+ cats:[
+ C("Pre-hepatic: intravascular hemolysis",[
+  I("maha","Microangiopathic hemolytic anemia (TTP, HUS)","ttp|hus|maha|microangiopathic hemolytic anemia|thrombotic thrombocytopenic purpura|hemolytic uremic syndrome|dic|thrombotic microangiopathy|tma|prosthetic valve hemolysis|mechanical valve hemolysis"),
+  I("pnh","Paroxysmal nocturnal hemoglobinuria","pnh|paroxysmal nocturnal hemoglobinuria")]),
+ C("Pre-hepatic: extravascular hemolysis",[
+  I("g6pd","G6PD deficiency","g6pd|g6pd deficiency|glucose 6 phosphate dehydrogenase deficiency"),
+  I("scd","Sickle cell disease","sickle cell|sickle cell disease|sickle cell crisis|hemoglobinopathy|hemoglobin c disease|sickle cell anemia"),
+  I("memb","Membrane defects (hereditary spherocytosis)","hereditary spherocytosis|spherocytosis|membrane defects|elliptocytosis|hereditary elliptocytosis|rbc membrane defect|rbc membrane disorder"),
+  I("malaria","Infections (malaria, babesiosis)","malaria|babesiosis|babesia|plasmodium|infections|bartonella|infection related hemolysis"),
+  I("aiha","Autoimmune hemolytic anemia","aiha|hemolysis|hemolytic anemia|autoimmune hemolytic anemia|warm autoimmune hemolytic anemia|cold agglutinin disease|cold agglutinin|immune hemolysis|drug induced hemolysis|immune hemolytic anemia|paroxysmal cold hemoglobinuria|evans syndrome"),
+  I("hyperspl","Hypersplenism","hypersplenism|splenomegaly|splenic sequestration|portal hypertension"),
+  I("ineff","Ineffective erythropoiesis (B12 / folate deficiency)","ineffective erythropoiesis|b12 deficiency|folate deficiency|megaloblastic anemia|myelodysplastic syndrome|mds|thalassemia|sideroblastic anemia|pernicious anemia")]),
+ C("Hepatic: transport and conjugation",[
+  I("gilbert","Gilbert syndrome","gilbert|gilbert syndrome|gilberts syndrome|gilberts|crigler najjar|crigler najjar syndrome|dubin johnson|dubin johnson syndrome|rotor syndrome|unconjugated hyperbilirubinemia|ugt1a1 deficiency|neonatal jaundice"),
+  I("hf","Heart failure (congestive hepatopathy)","heart failure|congestive hepatopathy|chf|cardiac cirrhosis|congestive heart failure|hepatic congestion|right heart failure|right sided heart failure|constrictive pericarditis|tricuspid regurgitation|passive hepatic congestion")]),
+ C("Hepatic: hepatocellular and intrahepatic cholestasis",[
+  I("viral","Viral hepatitis (A, B, C, E)","viral hepatitis|hepatitis a|hepatitis b|hepatitis c|hepatitis e|hep a|hep b|hep c|hav|hbv|hcv|hepatitis|ebv|cmv hepatitis|ebv hepatitis|infectious hepatitis|acute hepatitis|acute viral hepatitis|chronic hepatitis|herpes hepatitis"),
+  I("etoh","Alcoholic hepatitis / alcohol-related liver disease","alcoholic hepatitis|alcohol|alcoholic liver disease|alcohol related liver disease|alcoholic liver|alcohol hepatitis|alcohol induced liver disease|alcoholic cirrhosis|etoh hepatitis|fatty liver|nafld|masld|nash|steatohepatitis|fatty liver disease|steatosis"),
+  I("tox","Toxin / drug-induced liver injury","drug induced liver injury|dili|toxin|toxic hepatitis|acetaminophen|acetaminophen toxicity|tylenol|drug induced hepatitis|drug toxicity|medication induced liver injury|amanita|mushroom poisoning|herbal supplements|isoniazid|amoxicillin clavulanate|statins|methotrexate|amiodarone|anabolic steroids|drug induced cholestasis|drug induced jaundice|chlorpromazine|augmentin|valproate|nitrofurantoin|halothane|ketoconazole"),
+  I("auto","Autoimmune hepatitis","autoimmune hepatitis|aih"),
+  I("isch","Ischemic hepatitis (shock liver)","ischemic hepatitis|shock liver|hypoperfusion|hepatic ischemia|ischemic liver injury|hepatic artery thrombosis"),
+  I("cirr","Cirrhosis","cirrhosis|decompensated cirrhosis|liver cirrhosis|end stage liver disease|esld|cirrhosis any etiology|hemochromatosis|wilson disease|alpha 1 antitrypsin deficiency|chronic liver disease|hepatic failure|liver failure|acute liver failure"),
+  I("pbc","Primary biliary cholangitis","pbc|primary biliary cholangitis|primary biliary cirrhosis"),
+  I("psc","Primary sclerosing cholangitis","psc|primary sclerosing cholangitis|sclerosing cholangitis|secondary sclerosing cholangitis"),
+  I("infil","Infiltrative disease (lymphoma, amyloid, TB, sarcoid)","infiltrative disease|infiltrative liver disease|lymphoma|amyloidosis|amyloid|tb|tuberculosis|sarcoidosis|sarcoid|granulomatous hepatitis|liver metastases|metastatic liver disease|hepatic metastases|liver mets|metastases|liver cancer|hepatocellular carcinoma|hcc|primary liver cancer|liver mass"),
+  I("preg","Cholestasis of pregnancy","cholestasis of pregnancy|intrahepatic cholestasis of pregnancy|icp|hellp|hellp syndrome|acute fatty liver of pregnancy|aflp"),
+  I("tpn","TPN-associated cholestasis","tpn|tpn cholestasis|parenteral nutrition|total parenteral nutrition|tpn associated cholestasis|parenteral nutrition associated liver disease|pnald|tpn induced cholestasis"),
+  I("flukes","Liver flukes (Clonorchis)","liver flukes|liver fluke|clonorchis|opisthorchis|fasciola|clonorchiasis|schistosomiasis|parasitic infection|parasites|echinococcus|hydatid cyst"),
+  I("aids","AIDS cholangiopathy","aids cholangiopathy|hiv cholangiopathy|cryptosporidium cholangiopathy|cmv cholangiopathy|cholangiopathy")]),
+ C("Post-hepatic: extrahepatic obstruction",[
+  I("cdl","Choledocholithiasis","choledocholithiasis|common bile duct stone|cbd stone|gallstones|bile duct stone|gallstone|bile duct stones|biliary stones|gallstone obstruction|mirizzi syndrome|mirizzi"),
+  I("cholang","Cholangitis","cholangitis|ascending cholangitis|acute cholangitis|bacterial cholangitis"),
+  I("panca","Pancreatic cancer (head of pancreas)","pancreatic cancer|pancreatic adenocarcinoma|pancreatic head mass|pancreatic head cancer|pancreatic mass|pancreatic carcinoma|periampullary cancer|ampullary cancer|ampullary carcinoma|pancreatic tumor|pancreatic neoplasm|ca head of pancreas|ampullary tumor|duodenal cancer"),
+  I("cca","Cholangiocarcinoma","cholangiocarcinoma|bile duct cancer|biliary cancer|klatskin tumor|klatskin|biliary malignancy|gallbladder cancer|gallbladder carcinoma|biliary tract cancer|malignancy|cancer|biliary obstruction|biliary tumor|bile duct tumor"),
+  I("strict","Biliary strictures (chronic pancreatitis, post-surgical)","biliary stricture|biliary strictures|bile duct stricture|chronic pancreatitis|post surgical stricture|postoperative bile duct injury|iatrogenic bile duct injury|bile duct injury|pancreatitis|pancreatic pseudocyst|ercp complication|stricture|benign biliary stricture"),
+  I("asc","Ascariasis (biliary parasites)","ascaris|ascariasis|ascaris lumbricoides|biliary parasites|roundworms|biliary ascariasis|worms"),
+  I("igg4","IgG4-related disease","igg4|igg4 related disease|igg4 related cholangitis|autoimmune pancreatitis|igg4 rd|igg4 sclerosing cholangitis")])
+ ]},
+
+{id:"neuro",name:"Acute focal neurologic deficit",sym:"an acute focal neurologic deficit",src:"Neuro practice case",bonus:true,
+ tip:"Ischemic, hemorrhagic, and stroke mimics. Built from your neurology practice case; it is not from a class guide, so check it against your own notes.",
+ cats:[
+ C("Ischemic",[
+  I("emb","Cardioembolic stroke (AF, valve disease, endocarditis)","cardioembolic stroke|embolic stroke|afib stroke|atrial fibrillation|afib|endocarditis|cardioembolism|cardiac embolus|lv thrombus|paradoxical embolism|pfo|embolic|stroke|ischemic stroke|cva|cerebrovascular accident|cardiogenic embolism|left atrial thrombus|valvular disease"),
+  I("thromb","Large-vessel atherothrombotic stroke","thrombotic stroke|atherosclerosis|large vessel stroke|atherothrombotic stroke|carotid stenosis|carotid artery stenosis|large artery atherosclerosis|intracranial atherosclerosis|mca stroke|basilar artery thrombosis|thrombosis"),
+  I("lac","Small-vessel (lacunar) stroke","lacunar stroke|small vessel disease|lacunar infarct|small vessel stroke|lacune|small vessel ischemia|lacunar syndrome"),
+  I("diss","Arterial dissection (carotid, vertebral)","carotid dissection|vertebral dissection|arterial dissection|cervical artery dissection|dissection|aortic dissection"),
+  I("tia","Transient ischemic attack (TIA)","tia|transient ischemic attack|mini stroke|amaurosis fugax"),
+  I("cvst","Cerebral venous sinus thrombosis","cvst|cerebral venous sinus thrombosis|venous sinus thrombosis|sinus thrombosis|cerebral venous thrombosis|cvt"),
+  I("vasc","CNS vasculitis / hypercoagulable state","vasculitis|cns vasculitis|hypercoagulable state|giant cell arteritis|moyamoya|moyamoya disease|antiphospholipid syndrome|aps|cadasil|sickle cell disease|sickle cell|hypercoagulability|vasospasm|rcvs|reversible cerebral vasoconstriction syndrome")]),
+ C("Hemorrhagic",[
+  I("ich","Intracerebral hemorrhage","intracerebral hemorrhage|ich|bleed|brain hemorrhage|hemorrhage|intracranial bleed|hemorrhagic stroke|intraparenchymal hemorrhage|brain bleed|hypertensive hemorrhage|intracranial hemorrhage|cerebral hemorrhage|cerebral amyloid angiopathy|amyloid angiopathy|avm|arteriovenous malformation|hemorrhagic transformation"),
+  I("sah","Subarachnoid hemorrhage","subarachnoid hemorrhage|sah|ruptured aneurysm|aneurysm|cerebral aneurysm|berry aneurysm|ruptured berry aneurysm"),
+  I("sdh","Subdural / epidural hematoma","subdural hematoma|sdh|epidural hematoma|edh|subdural|epidural|subdural bleed|traumatic brain injury|head trauma|chronic subdural hematoma|intracranial hematoma|trauma")]),
+ C("Stroke mimics",[
+  I("hypog","Hypoglycemia","hypoglycemia|low blood sugar|low glucose|hyperglycemia|dka|hhs|nonketotic hyperglycemia"),
+  I("sz","Seizure with postictal (Todd) paralysis","seizure|todd paralysis|todds paralysis|postictal paralysis|postictal state|epilepsy|focal seizure|seizure with todd paralysis|postictal weakness|status epilepticus"),
+  I("mig","Complicated / hemiplegic migraine","migraine|hemiplegic migraine|complicated migraine|migraine aura|migraine with aura|migraine with focal deficit"),
+  I("mass","Brain tumor / mass","brain tumor|mass|brain mass|glioma|glioblastoma|metastasis|brain metastases|tumor|cns tumor|meningioma|brain metastasis|space occupying lesion"),
+  I("inf","CNS infection (abscess, encephalitis, meningitis)","brain abscess|abscess|encephalitis|meningitis|cns infection|hsv encephalitis|infection|sepsis|neurosyphilis|pml|toxoplasmosis|neurocysticercosis"),
+  I("ms","Demyelination (MS)","ms|multiple sclerosis|demyelination|demyelinating disease|optic neuritis|neuromyelitis optica|nmo|acute disseminated encephalomyelitis|adem"),
+  I("meta","Metabolic / toxic encephalopathy","metabolic encephalopathy|hyponatremia|hepatic encephalopathy|uremia|toxic encephalopathy|electrolyte abnormality|electrolyte disturbance|hypernatremia|hypercalcemia|wernicke encephalopathy|drug intoxication|alcohol intoxication|hypoxia|hypoxic encephalopathy|medication side effect|opioid overdose|delirium|metabolic derangement|hypocalcemia|hypomagnesemia|uremic encephalopathy|hypothyroidism|myxedema coma|drug overdose|intoxication|toxic ingestion"),
+  I("func","Functional neurologic disorder (conversion)","functional neurologic disorder|conversion disorder|functional weakness|conversion|psychogenic|functional neurological disorder|psychogenic weakness|somatization|malingering|fnd"),
+  I("bells","Peripheral cause (Bell palsy, neuropathy, cord lesion)","bell palsy|bells palsy|peripheral neuropathy|myasthenia gravis|neuropathy|nerve compression|radiculopathy|mononeuropathy|guillain barre|gbs|peripheral nerve lesion|spinal cord compression|cord compression|myelopathy|transverse myelitis|spinal cord lesion|cauda equina syndrome")])
+ ]}
+];
+
+const V=[
+{fw:"palp",text:"A 22-year-old college student has had nightly episodes of a racing, fluttering heartbeat for two weeks of exams. Each lasts a few minutes and stops on its own. She is jittery and sleeping poorly, drinks three or four energy drinks a day, and took a friend’s ADHD pills to study. No syncope or chest pain. Exam and ECG between episodes are normal.",lead:["caff","amph","gad","svt","hyperthy"],why:"Stimulant exposure and age point to substances, anxiety, and a benign re-entrant SVT. Thyroid is the cheap can’t-miss."},
+{fw:"palp",text:"A 58-year-old man with hypertension ran out of his metoprolol four days ago and never refilled it. He now feels his heart pounding and has sweating and a fine tremor. He smokes a pack a day. Pulse is 112 and regular.",lead:["bbw","nic","hyperthy","afib","pheo"],why:"Abrupt beta-blocker cessation is the clue. Nicotine, thyroid, AF, and pheochromocytoma round out the adrenergic causes."},
+{fw:"poly",text:"A 45-year-old man with bipolar disorder, on lithium for 12 years, has constant thirst and passes about 5 liters of pale urine a day. Sodium is 148, urine osmolality is 190 and does not rise after desmopressin. Fingerstick glucose is normal.",lead:["ndi","lith","hyperca","cdi","psych"],why:"Lithium is the classic cause of nephrogenic DI. The desmopressin response separates central from nephrogenic, and psychogenic polydipsia would show a low sodium."},
+{fw:"poly",text:"A 70-year-old man is recovering in hospital from septic acute tubular necrosis. Creatinine has fallen from 4.0 to 2.1 and urine output has climbed to 4 liters a day. He is on IV saline, furosemide, and tube feeds, and was just started on empagliflozin for diabetes.",lead:["postatn","diur","sglt2","sodium","urea"],why:"Almost every item on the solute-diuresis list is present here: post-ATN diuresis, a diuretic, an SGLT2 inhibitor, a saline load, and a protein load."},
+{fw:"aki",text:"A 62-year-old man has had four days of vomiting and diarrhea. He takes lisinopril, furosemide, and ibuprofen. BP is 92/58 with dry mucous membranes. Creatinine is 3.1 (baseline 1.0), BUN 68, the urine sediment is bland, and FENa is 0.4%.",lead:["hypovol","hemo","atni","ain","ureter"],why:"Bland sediment and a low FENa say pre-renal first, driven by volume loss plus ACE inhibitor and NSAID. ATN is the next step if it persists."},
+{fw:"aki",text:"A 19-year-old woman has had three days of cola-colored urine and puffy eyes, two weeks after a sore throat. BP is 158/96. Creatinine is 2.2 and the urinalysis shows RBC casts and 2+ protein.",lead:["pign","iga","lupus","anca","gbm"],why:"RBC casts mean glomerular disease. The timing after a pharyngitis favors post-infectious GN, with IgA nephropathy and the rapidly progressive causes behind it."},
+{fw:"aki",text:"A woman whose 6 mm right kidney stone was found during pregnancy returns 18 months later with two days of fever, shaking chills, right flank pain radiating to the groin, and vomiting. She has been taking ibuprofen. T 38.6, HR 134, BP 86/54. Creatinine 2.5, lactate 6, urinalysis with pyuria, WBC casts, nitrites, and blood. (Condensed from your Renal practice case.)",lead:["atni","ureter","pyelo","hemo","hypovol"],why:"Obstructed, infected kidney with sepsis. Septic ATN, the stone itself, and pyelonephritis lead, with NSAID and volume depletion contributing."},
+{fw:"dysp",text:"A 67-year-old man with a 45 pack-year history has had two years of progressive breathlessness on stairs, a morning cough with sputum, and wheeze. He has a barrel chest and prolonged expiration. No leg swelling.",lead:["copd","hf","ild","anemia","effusion"],why:"Chronic obstructive picture first. Heart failure, ILD, anemia, and effusion are the other common contributors to exertional dyspnea."},
+{fw:"dysp",text:"A 31-year-old woman, ten days after a 14-hour flight, has sudden pleuritic chest pain and breathlessness. HR 118, SpO2 92%, left calf swollen. She takes a combined oral contraceptive.",lead:["pe","pna","ptx","effusion","arr"],why:"PE is the can’t-miss and the best fit. Pneumonia, pneumothorax, effusion, and arrhythmia stay on the list until imaging."},
+{fw:"edema",text:"A 34-year-old woman has had two weeks of puffy eyelids in the morning, then swelling of both legs, with foamy urine. BP 130/84, JVP flat, lungs clear, no stigmata of liver disease. Albumin is 2.1.",lead:["neph","ckd","cirr","hf","pleg"],why:"Low oncotic pressure from protein loss in the urine. The other low-albumin states and heart failure are what you rule out."},
+{fw:"edema",text:"A 52-year-old woman has swelling of the left leg only, starting three days after a hip replacement. The calf is tender and warm. The right leg is normal.",lead:["ivc","inf","vi","postsurg","lmass"],why:"Unilateral swelling points local: venous obstruction first, then infection, venous disease, and lymphatic causes."},
+{fw:"diar",text:"A 26-year-old man returned from two weeks of trekking in Nepal. For 10 days he has had greasy, foul-smelling loose stools, bloating, sulfurous burps, and a 6 lb weight loss. No blood.",lead:["giardia","crypto","cyclo","etec","lact"],why:"Subacute, fatty, bloating diarrhea after water exposure is Giardia until proven otherwise. Post-infectious lactose intolerance is the common aftermath."},
+{fw:"diar",text:"A 68-year-old woman has had two months of watery, non-bloody diarrhea eight times a day, including at night, and a 5 lb weight loss. She takes sertraline, omeprazole, and ibuprofen. Stool osmotic gap is 30. No fever.",lead:["mc","meds","bam","net","hyperthy"],why:"A low osmotic gap means secretory. Microscopic colitis (often drug-associated) and medications lead, then bile acid, endocrine, and neuroendocrine causes."},
+{fw:"inf",text:"A 29-year-old woman has been trying to conceive for 14 months. Her cycles are regular at 28 days, but she has severe period pain, pain with intercourse, and pain with bowel movements during menses. Her partner has not been tested.",lead:["endo","tubal","tubule","fib","unex"],why:"Regular cycles argue against an ovulatory cause. Endometriosis and tubal disease fit the pain, and the untested partner keeps male factor on the list."},
+{fw:"inf",text:"A 41-year-old woman has been trying to conceive for eight months. Her cycles have shortened from 28 to 23 or 24 days. No pelvic pain or prior infections. Her husband’s semen analysis is normal.",lead:["dor","tubal","fib","thy","endo"],why:"Age plus shortening cycles is the signature of diminished ovarian reserve. The routine anatomic and thyroid causes still need excluding."},
+{fw:"abd",text:"A 24-year-old woman has had six hours of sudden left lower abdominal pain with nausea, light vaginal spotting, and a period that is seven weeks late. HR 112, BP 98/60, tender left lower quadrant with guarding.",lead:["ectopic","cyst","torsion","pid","stone"],why:"Lower-quadrant pain plus a missed period is ectopic until excluded. Cyst rupture, torsion, PID, and renal colic are the next group."},
+{fw:"abd",text:"A 71-year-old man with hypertension who smokes has sudden severe abdominal and back pain with a tearing quality. BP 82/50, HR 124, a pulsatile abdominal mass, and one cool leg.",lead:["aaa","mes","perf","rph","panc"],why:"A vascular catastrophe: aortic aneurysm or dissection first, with mesenteric ischemia, perforation, retroperitoneal bleed, and pancreatitis behind it."},
+{fw:"jaun",text:"A 19-year-old man became fatigued with dark urine and yellow eyes three days after starting trimethoprim-sulfamethoxazole for a skin infection. Hemoglobin is 8, reticulocytes are high, bilirubin is mostly indirect, and liver enzymes are normal.",lead:["g6pd","aiha","memb","scd","malaria"],why:"Pre-hepatic: oxidant-triggered hemolysis points to G6PD deficiency. The other extravascular hemolysis causes are the comparison set."},
+{fw:"jaun",text:"A 45-year-old woman has six months of itching, fatigue, and now mild jaundice. ALP is five times normal, AST and ALT are mildly raised, and ultrasound shows no bile duct dilation.",lead:["pbc","psc","tox","infil","cirr"],why:"Cholestatic without dilated ducts means intrahepatic cholestasis: PBC and PSC lead, with drugs, infiltration, and cirrhosis behind them."},
+{fw:"neuro",text:"A 68-year-old man with an irregularly irregular pulse suddenly cannot move his right hand and slurs his words. Everything resolves completely within 15 minutes. Glucose is 95.",lead:["tia","emb","thromb","lac","mig"],why:"Transient focal deficit in AF is a TIA from cardioembolism until proven otherwise. Other vascular and mimic causes follow."},
+{fw:"neuro",text:"A 55-year-old woman has the abrupt onset of the worst headache of her life during exercise, with vomiting and neck stiffness. No focal weakness. BP 170/100.",lead:["sah","ich","cvst","inf","sdh"],why:"Thunderclap headache with meningismus is subarachnoid hemorrhage first, with other bleeds, venous thrombosis, and infection as the can’t-miss set."}
+];
+
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’'`]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+
+function lev(a,b){
+  if(a===b)return 0;
+  const m=a.length,n=b.length;
+  if(!m)return n; if(!n)return m;
+  let prev=new Array(n+1),cur=new Array(n+1);
+  for(let j=0;j<=n;j++)prev[j]=j;
+  for(let i=1;i<=m;i++){
+    cur[0]=i;
+    for(let j=1;j<=n;j++){
+      const c=a[i-1]===b[j-1]?0:1;
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c);
+    }
+    [prev,cur]=[cur,prev];
+  }
+  return prev[n];
+}
+
+function aliasesOf(it){
+  if(!it._al){it._al=[it.n].concat(it.a).map(norm).filter(Boolean);}
+  return it._al;
+}
+
+function scoreMatch(input,it){
+  const x=norm(input);
+  if(!x)return 0;
+  let best=0;
+  for(const a of aliasesOf(it)){
+    if(x===a){best=Math.max(best,1000+a.length);continue;}
+    if(a.length>=3&&(" "+x+" ").indexOf(" "+a+" ")>=0){best=Math.max(best,500+a.length);continue;}
+    if(x.length>=6&&a.length>x.length&&a.startsWith(x)){best=Math.max(best,250+a.length);continue;}
+    if(x.length>=5&&a.length>=5){
+      const tol=Math.max(1,Math.floor(Math.min(x.length,a.length)/6));
+      if(Math.abs(x.length-a.length)<=tol&&lev(x,a)<=tol)best=Math.max(best,300+a.length);
+    }
+  }
+  return best;
+}
+
+function flat(fw){
+  if(!fw._flat){fw._flat=[];fw.cats.forEach(c=>c.items.forEach(it=>fw._flat.push({it,cat:c.n})));}
+  return fw._flat;
+}
+
+function splitLines(text){
+  return String(text).split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
+}
+
+function gradeList(text,fw,over){
+  over=over||new Set();
+  const lines=splitLines(text);
+  const used=new Set(),rows=[];
+  lines.forEach((line,i)=>{
+    let best=null,bs=0;
+    for(const e of flat(fw)){const s=scoreMatch(line,e.it);if(s>bs){bs=s;best=e;}}
+    if(best){
+      if(used.has(best.it.k))rows.push({line,i,dup:true,e:best});
+      else{used.add(best.it.k);rows.push({line,i,e:best});}
+    }else rows.push({line,i,unk:true,forced:over.has(i)});
+  });
+  const forced=rows.filter(r=>r.unk&&r.forced).length;
+  const cats=new Set();
+  rows.forEach(r=>{if(r.e&&!r.dup)cats.add(r.e.cat);});
+  return {rows,used,valid:used.size+forced,cats};
+}
+
+function fwAliasSet(fw){
+  if(!fw._set){fw._set=new Set();flat(fw).forEach(e=>aliasesOf(e.it).forEach(a=>fw._set.add(a)));}
+  return fw._set;
+}
+
+const ROUNDS=[
+ {n:1,t:"Recognize",d:"Pick the real cause or the right category from four choices."},
+ {n:2,t:"Fill the gaps",d:"Categories are shown with some causes hidden. You get initials as cues."},
+ {n:3,t:"Fill the categories",d:"Only the category names are shown. Type every cause you can recall under each."},
+ {n:4,t:"Blank page",d:"Just the symptom. Name at least five diagnoses from memory."},
+ {n:5,t:"Exam simulation",d:"A new short case. List five diagnoses, then compare with the likeliest ones."}
+];
+const KEY="ddx-drill-v1";
+const app=document.getElementById("app");
+let prog={};
+try{prog=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){prog={};}
+function saveProg(){try{localStorage.setItem(KEY,JSON.stringify(prog));}catch(e){}}
+function rec(id,r,pct,pass){
+  const k=id+":"+r;const p=prog[k]||{best:0,pass:false,tries:0};
+  p.best=Math.max(p.best,pct);p.pass=p.pass||pass;p.tries++;prog[k]=p;saveProg();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function byId(id){return FW.find(f=>f.id===id);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+let S=null;
+let confirmReset=false;
+
+/* ---------- home ---------- */
+function cell(id,r){
+  const p=prog[id+":"+r];
+  const cls=p?(p.pass?"pass":"tried"):"";
+  const label=p?((p.pass?"✓ ":"")+p.best+"%"):"Start";
+  return `<td><button class="cell ${cls}" data-act="start" data-fw="${id}" data-r="${r}" aria-label="Round ${r} for ${esc(id)}">${label}</button></td>`;
+}
+function home(){
+  S=null;
+  let passed=0;
+  FW.forEach(f=>ROUNDS.forEach(r=>{if((prog[f.id+":"+r.n]||{}).pass)passed++;}));
+  const total=FW.length*5;
+  const head=ROUNDS.map(r=>`<th scope="col" class="rh"><span class="rn">${r.n}</span><span class="rt">${r.t}</span></th>`).join("");
+  const rows=FW.map(f=>`<tr><th scope="row"><div class="sym">${esc(f.name)}</div><div class="sub">${esc(f.src)}${f.bonus?" · bonus":""}</div><button class="link" data-act="study" data-fw="${f.id}">Study the framework</button></th>${ROUNDS.map(r=>cell(f.id,r.n)).join("")}</tr>`).join("");
+  const mixRow=`<tr class="mix"><th scope="row"><div class="sym">Mixed</div><div class="sub">Random symptoms from all frameworks</div></th>${cell("mix",1)}<td class="na">–</td><td class="na">–</td>${cell("mix",4)}${cell("mix",5)}</tr>`;
+  app.innerHTML=`
+  <header class="top">
+    <h1>Differential drill</h1>
+    <p class="lede">Nine frameworks from your guides, plus one bonus from the neurology case. Five rounds each, moving from recognition to a blank page. The exam asks for five diagnoses per main symptom, so that is the bar in rounds 4 and 5.</p>
+  </header>
+  <section class="rounds" aria-label="The five rounds">
+    <ol>${ROUNDS.map(r=>`<li><strong>${r.t}.</strong> ${r.d}</li>`).join("")}</ol>
+  </section>
+  <div class="sumline"><strong>${passed} of ${total}</strong> rounds passed. Pick any cell to start; the grid keeps your best score.</div>
+  <div class="matrix" role="region" aria-label="Framework and round grid" tabindex="0">
+    <table><thead><tr><th scope="col" class="corner">Symptom</th>${head}</tr></thead><tbody>${rows}${mixRow}</tbody></table>
+  </div>
+  <footer class="foot">
+    <p>Passing marks: round 1 needs 8 of 10, round 2 needs 70%, round 3 needs 75% of categories covered, rounds 4 and 5 need five valid diagnoses (round 5 also needs two of the likeliest).</p>
+    <div id="resetzone">${confirmReset?`<span>Clear all saved scores?</span> <button class="btn small danger" data-act="reset-yes">Yes, clear</button> <button class="btn small ghost" data-act="reset-no">Keep them</button>`:`<button class="link" data-act="reset">Clear saved scores</button>`}</div>
+  </footer>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- study ---------- */
+function study(id){
+  const f=byId(id);S=null;
+  app.innerHTML=`
+  <nav class="bar"><button class="link back" data-act="home">← All frameworks</button></nav>
+  <header class="top"><h1>${esc(f.name)}</h1><p class="lede">${esc(f.tip)}</p></header>
+  <div class="study">${f.cats.map(c=>`<section class="cat"><h2>${esc(c.n)}</h2><ul class="chips">${c.items.map(it=>`<li>${esc(it.n)}</li>`).join("")}</ul></section>`).join("")}</div>
+  <div class="actions">${ROUNDS.map(r=>`<button class="btn small" data-act="start" data-fw="${f.id}" data-r="${r.n}">Round ${r.n}: ${r.t}</button>`).join("")}</div>`;
+  window.scrollTo(0,0);
+}
+
+function bar(title,right){
+  return `<nav class="bar"><button class="link back" data-act="home">← All frameworks</button><span class="where">${title}</span><span class="right">${right||""}</span></nav>`;
+}
+function title(fwId,round){
+  const name=fwId==="mix"?"Mixed":byId(fwId).name;
+  return `${esc(name)} · Round ${round}: ${ROUNDS[round-1].t}`;
+}
+
+/* ---------- dispatcher ---------- */
+function start(round,fwId){
+  if(round===1)startR1(fwId);
+  else if(round===2&&fwId!=="mix")startR2(fwId);
+  else if(round===3&&fwId!=="mix")startR3(fwId);
+  else if(round===4||round===5)startList(round,fwId);
+}
+function finish(round,fwId,pct,pass,bodyHtml){
+  rec(fwId,round,pct,pass);
+  const next=(round<5&&fwId!=="mix")?`<button class="btn" data-act="start" data-fw="${fwId}" data-r="${round+1}">Next: round ${round+1}, ${ROUNDS[round].t}</button>`:"";
+  app.innerHTML=`${bar(title(fwId,round))}
+  <section class="card result">
+    <div class="verdict ${pass?"ok":"no"}">${pass?"Passed":"Not yet"} · ${pct}%</div>
+    ${bodyHtml}
+    <div class="actions"><button class="btn ${next?"ghost":""}" data-act="start" data-fw="${fwId}" data-r="${round}">Try again</button>${next}<button class="btn ghost" data-act="home">All frameworks</button></div>
+  </section>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- round 1 ---------- */
+function distractors(fw,n){
+  const set=fwAliasSet(fw);
+  const pool=[];
+  FW.forEach(o=>{if(o.id===fw.id)return;flat(o).forEach(e=>{
+    const al=aliasesOf(e.it);
+    if(al.some(a=>set.has(a)))return;
+    pool.push({n:e.it.n,from:o.name});
+  });});
+  const out=[],seen=new Set();
+  for(const d of shuffle(pool)){if(seen.has(d.n))continue;seen.add(d.n);out.push(d);if(out.length>=n)break;}
+  return out;
+}
+function qCause(fw,used){
+  let fl=flat(fw).filter(e=>!used.has(e.it.k));
+  if(!fl.length){used.clear();fl=flat(fw);}
+  const c=pick(fl);used.add(c.it.k);
+  const ds=distractors(fw,3);
+  const opts=shuffle([{t:c.it.n,ok:true,x:`${esc(c.it.n)} sits under “${esc(c.cat)}”.`}].concat(ds.map(d=>({t:d.n,ok:false,x:`${esc(d.n)} belongs to the ${esc(d.from.toLowerCase())} framework, not this one.`}))));
+  return {prompt:`Which of these is a recognized cause of <strong>${esc(fw.sym)}</strong>?`,options:opts};
+}
+function qCat(fw,used){
+  let fl=flat(fw).filter(e=>!used.has(e.it.k));
+  if(!fl.length){used.clear();fl=flat(fw);}
+  const c=pick(fl);used.add(c.it.k);
+  const others=shuffle(fw.cats.map(x=>x.n).filter(n=>n!==c.cat)).slice(0,3);
+  const opts=shuffle([{t:c.cat,ok:true,x:`Correct: ${esc(c.it.n)} is filed under “${esc(c.cat)}”.`}].concat(others.map(n=>({t:n,ok:false,x:`${esc(c.it.n)} is filed under “${esc(c.cat)}”, not “${esc(n)}”.`}))));
+  return {prompt:`In the <strong>${esc(fw.name.toLowerCase())}</strong> framework, where does <strong>${esc(c.it.n)}</strong> belong?`,options:opts};
+}
+function startR1(fwId){
+  const used={},qs=[];
+  for(let i=0;i<10;i++){
+    const fw=fwId==="mix"?pick(FW):byId(fwId);
+    used[fw.id]=used[fw.id]||new Set();
+    qs.push(i%2===0?qCause(fw,used[fw.id]):qCat(fw,used[fw.id]));
+  }
+  S={round:1,fwId,qs,i:0,score:0,done:false};
+  renderR1();
+}
+function renderR1(){
+  const q=S.qs[S.i];
+  app.innerHTML=`${bar(title(S.fwId,1),`Question ${S.i+1} of ${S.qs.length}`)}
+  <section class="card">
+    <p class="qtext">${q.prompt}</p>
+    <div class="opts">${q.options.map((o,i)=>`<button class="opt" data-act="ans1" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>
+    <div id="fb" aria-live="polite"></div>
+  </section>`;
+}
+function ans1(i){
+  if(S.done)return;S.done=true;
+  const q=S.qs[S.i],o=q.options[i];
+  if(o.ok)S.score++;
+  const btns=app.querySelectorAll(".opt");
+  btns.forEach((b,k)=>{b.disabled=true;if(q.options[k].ok)b.classList.add("right");else if(k===i)b.classList.add("wrong");});
+  const last=S.i===S.qs.length-1;
+  document.getElementById("fb").innerHTML=`<p class="fb ${o.ok?"ok":"no"}">${o.ok?"Right. ":"Not that one. "}${o.x}</p><button class="btn" data-act="next1">${last?"See score":"Next question"}</button>`;
+}
+function next1(){
+  if(S.i<S.qs.length-1){S.i++;S.done=false;renderR1();return;}
+  const pct=Math.round(S.score/S.qs.length*100);
+  finish(1,S.fwId,pct,S.score>=8,`<p>You got <strong>${S.score} of ${S.qs.length}</strong> right. Recognition is the easy rung; if this felt too easy, move on to round 2.</p>`);
+}
+
+/* ---------- round 2 ---------- */
+function hint(n){
+  const base=n.replace(/\s*\(.*$/,"");
+  return base.split(" ").map(w=>w.length<=1?w:w.charAt(0)+"·".repeat(Math.min(w.length-1,8))).join(" ");
+}
+function startR2(fwId){
+  const fw=byId(fwId);
+  const per=fw.cats.map(c=>{
+    const idx=shuffle(c.items.map((_,i)=>i));
+    const nh=Math.max(1,Math.round(c.items.length*0.5));
+    return {c,hid:idx.slice(0,nh)};
+  });
+  let tot=per.reduce((s,p)=>s+p.hid.length,0);
+  while(tot>16){
+    const cand=per.filter(p=>p.hid.length>1).sort((a,b)=>b.hid.length-a.hid.length)[0];
+    if(!cand)break;cand.hid.pop();tot--;
+  }
+  S={round:2,fwId,fw,per,checked:false,total:tot};
+  const body=per.map((p,ci)=>{
+    const shown=p.c.items.filter((_,i)=>!p.hid.includes(i));
+    const hidden=p.hid.map(i=>p.c.items[i]);
+    return `<section class="cat" data-ci="${ci}"><h2>${esc(p.c.n)}</h2>
+      ${shown.length?`<ul class="chips">${shown.map(it=>`<li>${esc(it.n)}</li>`).join("")}</ul>`:""}
+      <div class="slots">${hidden.map(it=>`<label class="slot"><span class="hint">${esc(hint(it.n))}</span><input type="text" data-ci="${ci}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the missing cause"></label>`).join("")}</div>
+      <div class="missed" id="m${ci}"></div></section>`;
+  }).join("");
+  app.innerHTML=`${bar(title(fwId,2),`${tot} blanks`)}
+  <p class="lede small">Each category lists some causes and hides others. Fill in what is missing; the hints show the first letter of each word. Order within a category does not matter.</p>
+  <div class="study">${body}</div>
+  <div class="actions" id="act2"><button class="btn" data-act="check2">Check my answers</button></div>
+  <div id="sum2"></div>`;
+  window.scrollTo(0,0);
+}
+function check2(){
+  if(S.checked)return;S.checked=true;
+  let got=0;
+  S.per.forEach((p,ci)=>{
+    const hidden=p.hid.map(i=>p.c.items[i]);
+    const sat=new Set();
+    const inputs=[...app.querySelectorAll(`input[data-ci="${ci}"]`)];
+    inputs.forEach(inp=>{
+      inp.readOnly=true;
+      const v=inp.value.trim();
+      if(!v){inp.classList.add("blank");return;}
+      let best=null,bs=0;
+      hidden.forEach(it=>{if(sat.has(it.k))return;const s=scoreMatch(v,it);if(s>bs){bs=s;best=it;}});
+      if(best){sat.add(best.k);inp.classList.add("right");}else inp.classList.add("wrong");
+    });
+    got+=sat.size;
+    const miss=hidden.filter(it=>!sat.has(it.k));
+    document.getElementById("m"+ci).innerHTML=miss.length?`<p class="missline">Missing: ${miss.map(it=>esc(it.n)).join("; ")}</p>`:`<p class="okline">Complete.</p>`;
+  });
+  const pct=Math.round(got/S.total*100);
+  rec(S.fwId,2,pct,pct>=70);
+  const next=`<button class="btn" data-act="start" data-fw="${S.fwId}" data-r="3">Next: round 3</button>`;
+  document.getElementById("act2").innerHTML=`<button class="btn ghost" data-act="start" data-fw="${S.fwId}" data-r="2">New set of blanks</button>${next}<button class="btn ghost" data-act="home">All frameworks</button>`;
+  document.getElementById("sum2").innerHTML=`<div class="card result"><div class="verdict ${pct>=70?"ok":"no"}">${pct>=70?"Passed":"Not yet"} · ${pct}%</div><p>You filled <strong>${got} of ${S.total}</strong> blanks. Anything you missed is listed under its category above.</p></div>`;
+  document.getElementById("sum2").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- round 3 ---------- */
+function startR3(fwId){
+  const fw=byId(fwId);
+  S={round:3,fwId,fw,checked:false};
+  app.innerHTML=`${bar(title(fwId,3),`${fw.cats.length} categories`)}
+  <p class="lede small">Type every cause you remember under each category, one per line. Abbreviations are fine. Credit goes to the right category even if you file something in the wrong box.</p>
+  <div class="study">${fw.cats.map((c,ci)=>`<section class="cat"><h2>${esc(c.n)}</h2><textarea rows="3" data-ci="${ci}" placeholder="One cause per line" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="missed" id="m${ci}"></div></section>`).join("")}</div>
+  <div class="actions" id="act3"><button class="btn" data-act="check3">Check my answers</button></div>
+  <div id="sum3"></div>`;
+  window.scrollTo(0,0);
+}
+function check3(){
+  if(S.checked)return;S.checked=true;
+  const fw=S.fw;
+  const used=new Set(),byCat={},mis=[];
+  const tas=[...app.querySelectorAll("textarea")];
+  tas.forEach(ta=>{
+    const ci=+ta.dataset.ci;ta.readOnly=true;
+    splitLines(ta.value).forEach(line=>{
+      let best=null,bs=0;
+      flat(fw).forEach(e=>{const sc=scoreMatch(line,e.it);if(sc>bs){bs=sc;best=e;}});
+      if(best&&!used.has(best.it.k)){
+        used.add(best.it.k);
+        (byCat[best.cat]=byCat[best.cat]||[]).push(best.it.n);
+        if(best.cat!==fw.cats[ci].n)mis.push({n:best.it.n,from:fw.cats[ci].n,to:best.cat});
+      }
+    });
+  });
+  let covered=0;
+  fw.cats.forEach((c,ci)=>{
+    const found=byCat[c.n]||[];
+    if(found.length)covered++;
+    const missing=c.items.filter(it=>!used.has(it.k));
+    document.getElementById("m"+ci).innerHTML=`<p class="${found.length?"okline":"missline"}">${found.length?"✓ "+found.map(esc).join("; "):"Nothing recognized here yet."}</p>${missing.length?`<details><summary>${missing.length} not listed</summary><p>${missing.map(it=>esc(it.n)).join("; ")}</p></details>`:""}`;
+  });
+  const pct=Math.round(covered/fw.cats.length*100);
+  const pass=pct>=75;
+  rec(S.fwId,3,pct,pass);
+  document.getElementById("act3").innerHTML=`<button class="btn ghost" data-act="start" data-fw="${S.fwId}" data-r="3">Try again</button><button class="btn" data-act="start" data-fw="${S.fwId}" data-r="4">Next: round 4</button><button class="btn ghost" data-act="home">All frameworks</button>`;
+  document.getElementById("sum3").innerHTML=`<div class="card result"><div class="verdict ${pass?"ok":"no"}">${pass?"Passed":"Not yet"} · ${pct}%</div><p>You recalled <strong>${used.size}</strong> distinct causes and covered <strong>${covered} of ${fw.cats.length}</strong> categories. Covering every bucket is what keeps a differential broad.</p>${mis.length?`<p class="small">Filed in a different box than the guide uses: ${mis.map(m=>`${esc(m.n)} (guide: ${esc(m.to)})`).join("; ")}.</p>`:""}</div>`;
+  document.getElementById("sum3").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- rounds 4 and 5 ---------- */
+function startList(round,fwId){
+  let prompts=[];
+  if(fwId==="mix"){
+    prompts=shuffle(FW).slice(0,3).map(f=>({fw:f}));
+  }else prompts=[{fw:byId(fwId)}];
+  prompts.forEach(p=>{
+    if(round===5){const vs=V.filter(v=>v.fw===p.fw.id);p.v=pick(vs);}
+  });
+  S={round,fwId,prompts,i:0,results:[],over:new Set(),checked:false,text:""};
+  renderPrompt();
+}
+function renderPrompt(){
+  const p=S.prompts[S.i];
+  S.over=new Set();S.checked=false;
+  const n=S.prompts.length;
+  const right=n>1?`Prompt ${S.i+1} of ${n}`:"";
+  const body=S.round===4
+    ?`<p class="qtext">A patient presents with <strong>${esc(p.fw.sym)}</strong>. List at least five diagnoses you would consider.</p>`
+    :`<p class="case">${esc(p.v.text)}</p><p class="qtext">List at least five diagnoses you would consider.</p>`;
+  app.innerHTML=`${bar(title(S.fwId,S.round),right)}
+  <section class="card">
+    <h2 class="ph">${esc(cap(p.fw.sym))}</h2>
+    ${body}
+    <textarea id="ans" rows="7" placeholder="One diagnosis per line" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="row"><span id="cnt" class="small">0 entered · 5 needed</span><button class="btn" data-act="checkL">Check my list</button></div>
+    <div id="res" aria-live="polite"></div>
+  </section>`;
+  window.scrollTo(0,0);
+}
+function leadHits(g,p){
+  if(S.round!==5)return null;
+  const hits=p.v.lead.filter(k=>g.used.has(k));
+  return hits;
+}
+function renderResult(){
+  const p=S.prompts[S.i],fw=p.fw;
+  const ta=document.getElementById("ans");ta.readOnly=true;
+  const g=gradeList(ta.value,fw,S.over);
+  const hits=leadHits(g,p);
+  const needLead=S.round===5?2:0;
+  const pass=g.valid>=5&&(S.round!==5||hits.length>=needLead);
+  S.results[S.i]={valid:g.valid,pass};
+  const rows=g.rows.map(r=>{
+    if(r.e&&!r.dup)return `<li class="r ok"><span class="mk">✓</span><span><strong>${esc(r.line)}</strong> → ${esc(r.e.it.n)} <em>(${esc(r.e.cat)})</em></span></li>`;
+    if(r.dup)return `<li class="r dup"><span class="mk">=</span><span><strong>${esc(r.line)}</strong> is the same diagnosis as ${esc(r.e.it.n)}, already counted.</span></li>`;
+    return `<li class="r unk"><span class="mk">?</span><span><strong>${esc(r.line)}</strong> was not recognized. ${r.forced?`Counted by you. <button class="link" data-act="uncount" data-i="${r.i}">Undo</button>`:`If it is a valid cause, <button class="link" data-act="count" data-i="${r.i}">count it</button>.`}</span></li>`;
+  }).join("");
+  const catsAll=fw.cats.length;
+  let leadHtml="";
+  if(S.round===5){
+    const byKey={};flat(fw).forEach(e=>byKey[e.it.k]=e);
+    leadHtml=`<h3>Likeliest in this case</h3><ul class="leadlist">${p.v.lead.map((k,ix)=>`<li class="${g.used.has(k)?"hit":"miss"}"><span class="mk">${g.used.has(k)?"✓":"○"}</span> ${esc(byKey[k].it.n)}</li>`).join("")}</ul><p class="small">${esc(p.v.why)}</p>`;
+  }
+  const missingByCat=fw.cats.map(c=>{
+    const m=c.items.filter(it=>!g.used.has(it.k));
+    return m.length?`<p><strong>${esc(c.n)}:</strong> ${m.map(it=>esc(it.n)).join("; ")}</p>`:"";
+  }).join("");
+  const last=S.i===S.prompts.length-1;
+  const html=`
+   <div class="verdict ${pass?"ok":"no"}">${pass?"Passed":"Not yet"} · ${g.valid} valid ${g.valid===1?"diagnosis":"diagnoses"}</div>
+   <p class="small">Target is five.${S.round===5?` You matched ${hits.length} of the ${p.v.lead.length} likeliest (two needed).`:""} Your list spans ${g.cats.size} of ${catsAll} categories.</p>
+   <ul class="rowlist">${rows||"<li class=\"r unk\"><span class=\"mk\">?</span><span>Nothing entered.</span></li>"}</ul>
+   ${leadHtml}
+   <details><summary>Everything else in this framework</summary>${missingByCat||"<p>You covered everything.</p>"}</details>
+   <div class="actions">${last?`<button class="btn" data-act="summaryL">${S.prompts.length>1?"See summary":"Finish"}</button>`:`<button class="btn" data-act="nextL">Next prompt</button>`}</div>`;
+  document.getElementById("res").innerHTML=html;
+}
+function checkL(){
+  const ta=document.getElementById("ans");
+  if(!splitLines(ta.value).length){document.getElementById("res").innerHTML="<p class=\"fb no\">Enter at least one diagnosis first.</p>";return;}
+  S.checked=true;
+  const btn=app.querySelector("[data-act=checkL]");if(btn)btn.disabled=true;
+  renderResult();
+  document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function nextL(){S.i++;renderPrompt();}
+function summaryL(){
+  const n=S.prompts.length;
+  const pcts=S.results.map(r=>Math.min(1,r.valid/5));
+  const pct=Math.round(pcts.reduce((a,b)=>a+b,0)/n*100);
+  const pass=S.results.every(r=>r.pass);
+  const body=`<ul class="rowlist">${S.prompts.map((p,i)=>`<li class="r ${S.results[i].pass?"ok":"unk"}"><span class="mk">${S.results[i].pass?"✓":"○"}</span><span>${esc(cap(p.fw.sym))}: ${S.results[i].valid} valid</span></li>`).join("")}</ul>`;
+  finish(S.round,S.fwId,pct,pass,body);
+}
+
+/* ---------- events ---------- */
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="home"){home();}
+  else if(a==="study"){study(b.dataset.fw);}
+  else if(a==="start"){start(+b.dataset.r,b.dataset.fw);}
+  else if(a==="ans1"){ans1(+b.dataset.i);}
+  else if(a==="next1"){next1();}
+  else if(a==="check2"){check2();}
+  else if(a==="check3"){check3();}
+  else if(a==="checkL"){checkL();}
+  else if(a==="nextL"){nextL();}
+  else if(a==="summaryL"){summaryL();}
+  else if(a==="count"){S.over.add(+b.dataset.i);renderResult();}
+  else if(a==="uncount"){S.over.delete(+b.dataset.i);renderResult();}
+  else if(a==="reset"){confirmReset=true;home();}
+  else if(a==="reset-no"){confirmReset=false;home();}
+  else if(a==="reset-yes"){prog={};saveProg();confirmReset=false;home();}
+});
+app.addEventListener("input",e=>{
+  if(e.target.id==="ans"){
+    const n=splitLines(e.target.value).length;
+    const c=document.getElementById("cnt");
+    if(c)c.textContent=`${n} entered · 5 needed`;
+  }
+});
+home();
+
+</script>
+</body>
+</html>
